@@ -108,6 +108,8 @@ h1,h2,h3,p{margin:0}
 .brand-text{min-width:0}
 .site-header h1{font-size:23px; font-weight:900; letter-spacing:-.03em; line-height:1.22; white-space:nowrap}
 .subtitle{font-size:13.5px; color:var(--ink-2); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.qr-btn{height:44px; padding:0 14px; font-size:14px; color:var(--ink-2)}
+.qr-btn .qr-short{display:none}
 .admin-btn{height:44px; padding:0 14px; font-size:14px; color:var(--ink-2)}
 .upload-btn{height:52px; padding:0 24px; font-size:16.5px; border-radius:17px}
 
@@ -275,6 +277,7 @@ h1,h2,h3,p{margin:0}
 .badge[data-cls="4-2"]{background:var(--c42-soft); color:var(--c42-ink)}
 .badge[data-cls="5-1"]{background:var(--c51-soft); color:var(--c51-ink)}
 .badge[data-cls="5-2"]{background:var(--c52-soft); color:var(--c52-ink)}
+.badge[data-cls="masked"]{background:#ECEDF4; color:#5B6076}
 .demo-chip{
   display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#7A7E9C;
   border:1px dashed #C5C8DE; padding:2px 7px; border-radius:999px; background:#fff; white-space:nowrap;
@@ -567,6 +570,22 @@ h1,h2,h3,p{margin:0}
 .drive-tree .tree{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; color:var(--ink); white-space:pre-wrap}
 .links-panel .btn-danger-ghost{height:44px; font-size:13.5px; background:#fff; color:var(--red); border-color:#F2C9C9; border-radius:13px}
 
+/* ===== 교실 QR 코드 모달 ===== */
+.qr-sheet{max-width:430px}
+.qr-body{overflow-y:auto; padding:2px 20px 22px; display:flex; flex-direction:column; align-items:center; gap:12px; flex:1 1 auto; min-height:0}
+.qr-tabs{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; width:100%; background:#EFEDFB; border-radius:15px; padding:4px; flex:none}
+.qr-tab{height:42px; padding:0 2px; border:none; border-radius:11px; background:transparent; font-size:13px; font-weight:800; color:var(--ink-2); white-space:nowrap}
+.qr-tab.active{background:#fff; color:var(--indigo-700); box-shadow:0 2px 8px -3px rgba(43,41,95,.35)}
+.qr-box{width:min(280px, 74vw); aspect-ratio:1/1; flex:none; background:#fff; border:1px solid var(--line); border-radius:20px; padding:8px; box-shadow:0 12px 30px -16px rgba(43,41,95,.45)}
+.qr-box svg{display:block; width:100%; height:100%}
+.qr-caption{text-align:center; font-size:15px; font-weight:900; color:var(--ink); line-height:1.35}
+.qr-caption span{display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.qr-link-row{width:100%}
+.qr-link-row .link-url{height:auto; min-height:44px; padding:8px 10px; font-size:11.5px; white-space:normal; word-break:break-all; line-height:1.35}
+.qr-pin{width:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:13px; background:#F1F0FF; border:1px solid #E0DFFB; font-size:13.5px; font-weight:800; color:#4243A8}
+.qr-pin b{font-size:16px; letter-spacing:.1em; color:var(--indigo-700)}
+.qr-help{font-size:12px; font-weight:700; color:var(--ink-3); text-align:center; line-height:1.45}
+
 /* ===== 확인 대화상자 / 토스트 ===== */
 #confirmOverlay{z-index:220}
 .confirm-card{
@@ -600,9 +619,13 @@ h1,h2,h3,p{margin:0}
   .lb-prev{left:-2px} .lb-next{right:-2px}
   .lb-close{top:-2px; right:-2px}
 }
+@media (max-width:980px){
+  .qr-btn .qr-long{display:none}
+  .qr-btn .qr-short{display:inline}
+}
 @media (max-width:720px){
   .header-inner{
-    display:grid; grid-template-columns:auto 1fr; grid-template-areas:"brand brand" "admin upload";
+    display:grid; grid-template-columns:auto 1fr 1.15fr; grid-template-areas:"brand brand brand" "qr admin upload";
     gap:9px 8px; padding:11px 16px 13px;
   }
   .brand{grid-area:brand; gap:10px}
@@ -610,6 +633,7 @@ h1,h2,h3,p{margin:0}
   .brand-mark svg{width:25px; height:25px}
   .site-header h1{font-size:18.5px; white-space:normal; letter-spacing:-.035em}
   .subtitle{font-size:12px; white-space:nowrap}
+  .qr-btn{grid-area:qr; height:48px; padding:0 12px; font-size:13.5px; gap:4px}
   .admin-btn{grid-area:admin; height:48px; padding:0 12px; font-size:13px}
   .admin-btn svg{width:17px; height:17px}
   .upload-btn{grid-area:upload; height:48px; padding:0 12px; font-size:15.5px; border-radius:15px}
@@ -685,6 +709,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:380px){
   .site-header h1{font-size:17px}
   .subtitle{font-size:11.5px}
+  .qr-btn{padding:0 9px; font-size:12.5px}
   .admin-btn{padding:0 10px; font-size:12.5px}
   .upload-btn{font-size:15px}
   .view-toggle button{padding:0 9px; min-width:44px; font-size:12.5px}
@@ -714,6 +739,9 @@ h1,h2,h3,p{margin:0}
         <p class="subtitle">AI 팬톡에서 꾸민 팬 캐릭터를 반별로 한눈에 모아 봐요</p>
       </div>
     </div>
+    <button type="button" id="qrBtn" class="btn btn-ghost qr-btn" aria-label="QR 코드 열기">
+      <span aria-hidden="true">📱</span><span class="qr-long">QR 코드</span><span class="qr-short">QR</span>
+    </button>
     <button type="button" id="adminBtn" class="btn btn-ghost admin-btn" aria-label="선생님 관리 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none"/></svg>
       <span>선생님 관리</span>
@@ -738,7 +766,7 @@ h1,h2,h3,p{margin:0}
   <section class="filter-bar" aria-label="작품 찾기와 보기 방식">
     <label class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="searchInput" type="search" placeholder="번호·이름 찾기" aria-label="번호나 이름으로 찾기" autocomplete="off" enterkeyhint="search">
+      <input id="searchInput" type="search" placeholder="제목으로 찾기" aria-label="작품 제목으로 찾기" autocomplete="off" enterkeyhint="search">
       <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기" hidden>×</button>
     </label>
     <div class="sort-toggle" id="sortToggle" role="group" aria-label="정렬 방식">
@@ -760,9 +788,9 @@ h1,h2,h3,p{margin:0}
   <div class="gallery-meta">
     <p id="resultSummary" aria-live="polite">불러오는 중…</p>
     <div class="meta-right">
-      <button type="button" class="toggle-pill" id="maskToggle" role="switch" aria-checked="false" aria-label="이름 가리기">
+      <button type="button" class="toggle-pill" id="maskToggle" role="switch" aria-checked="true" aria-label="반·이름 가리기">
         <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
-        <span class="tg-text">이름 가리기</span>
+        <span class="tg-text">반·이름 가리기</span>
       </button>
       <span class="demo-banner demo-only" title="지금은 체험판이라 예시 작품이 보여요">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
@@ -940,6 +968,40 @@ h1,h2,h3,p{margin:0}
   </div>
 </div>
 
+<!-- ===== 교실 QR 코드 ===== -->
+<div class="overlay" id="qrOverlay" hidden>
+  <div class="sheet qr-sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="qrTitle">교실 QR 코드</h2>
+        <p>학생이 휴대폰으로 찍으면 작품 올리기 화면이 바로 열려요</p>
+      </div>
+      <button type="button" class="icon-btn" data-close="qr" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="qr-body">
+      <div class="qr-tabs" id="qrTabs" role="tablist" aria-label="QR을 띄울 반 선택">
+        <button type="button" class="qr-tab active" role="tab" aria-selected="true" data-qr-class="all">전체</button>
+        <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr-class="3">3학년</button>
+        <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr-class="4-1">4-1</button>
+        <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr-class="4-2">4-2</button>
+        <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr-class="5-1">5-1</button>
+        <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr-class="5-2">5-2</button>
+      </div>
+      <div class="qr-box" id="qrBox" role="img" aria-label="업로드 링크 QR 코드"></div>
+      <p class="qr-caption" id="qrCaption"></p>
+      <div class="link-row qr-link-row">
+        <div class="link-url" id="qrUrl" tabindex="0"></div>
+        <button type="button" id="qrCopyBtn" class="btn btn-soft copy-btn">링크 복사</button>
+      </div>
+      <div class="qr-pin" id="qrPinNote" hidden></div>
+      <p class="qr-help">휴대폰 기본 카메라로 QR을 비추면 링크가 떠요 · 인쇄해서 교실에 붙여도 좋아요</p>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 선생님 관리 ===== -->
 <div class="overlay" id="adminOverlay" hidden>
   <div class="sheet sheet-admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
@@ -976,11 +1038,11 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="관리 메뉴"></div>
       <div class="admin-settings" id="adminSettings">
-        <button type="button" class="toggle-pill" id="adminMaskToggle" role="switch" aria-checked="false">
+        <button type="button" class="toggle-pill" id="adminMaskToggle" role="switch" aria-checked="true">
           <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
-          <span class="tg-text">이름 가리기</span>
+          <span class="tg-text">반·이름 가리기</span>
         </button>
-        <span class="admin-settings-hint">켜면 갤러리와 선생님 화면 모두 이름이 가려져요 · 갤러리와 같은 설정이에요</span>
+        <span class="admin-settings-hint">켜면 갤러리에서 반·번호·이름이 가려져요 · 선생님 관리 화면은 항상 원래대로 보여요</span>
       </div>
       <div class="admin-body" id="adminBody"></div>
     </div>
@@ -1027,7 +1089,7 @@ var CONFIG = {
     { key: '5-1', label: '5-1',  grade: 5, class_no: 1 },
     { key: '5-2', label: '5-2',  grade: 5, class_no: 2 }
   ],
-  MASK_NAMES: false,          // 이름 가리기 기본값 (화면에서 언제든 켜고 끌 수 있어요)
+  MASK_NAMES: true,           // 반·이름 가리기 기본값 (링크를 처음 열면 가려진 상태 · 화면에서 언제든 켜고 끌 수 있어요)
   MAX_PER_STUDENT: 3,         // 한 사람(같은 반·번호·이름) 최대 업로드 장수
   NO_MIN: 1, NO_MAX: 35,
   MAX_INTRO: 30,
@@ -1035,7 +1097,8 @@ var CONFIG = {
   IMG_JPEG_QUALITY: 0.82,     // JPEG 품질
   IMG_MAX_MB: 25,             // 원본 사진 최대 크기
   STORAGE_KEY: 'ai_fantalk_board_demo_v2',
-  PREFS_KEY: 'ai_fantalk_board_prefs_v1',
+  PREFS_KEY: 'ai_fantalk_board_prefs_v2',        // v2: 반·이름 가리기 기본 ON(이전 v1의 가리기 값은 이어받지 않음)
+  PREFS_KEY_V1: 'ai_fantalk_board_prefs_v1',
   LIKES_KEY: 'ai_fantalk_board_likes_v1'
 };
 var IS_DEMO = !CONFIG.API_URL;
@@ -1086,7 +1149,7 @@ var state = {
   query: '',
   view: 'card',        // 'card' | 'grid'
   sort: 'recent',      // 'recent' | 'likes'
-  maskNames: false,    // 이름 가리기 토글 (localStorage 유지)
+  maskNames: true,     // 반·이름 가리기 토글 (localStorage 유지 · 기본 ON)
   serverMask: false,   // 서버(Code.gs) 마스킹 정책
   likedIds: {},        // 좋아요 누른 작품 id (localStorage 유지)
   items: [],           // 공개(approved) 작품
@@ -1100,7 +1163,8 @@ var state = {
   adminClass: 'all',
   // 라이트박스
   lbList: [],
-  lbIndex: 0
+  lbIndex: 0,
+  lbAdmin: false       // 선생님 관리에서 연 크게 보기(항상 원래 반·번호·이름)
 };
 var initialUpload = false;
 
@@ -1169,21 +1233,37 @@ function maskName(name){
   return s.charAt(0) + stars + s.charAt(s.length - 1);
 }
 function isMaskOn(){ return !!(state.maskNames || state.serverMask); }
-function dispName(it){
-  if (!isMaskOn()) return String((it && it.student_name) || '');
-  if (it && it.student_name_masked) return String(it.student_name_masked);
-  return maskName(it && it.student_name);
+/* 가리기 ON일 때 공개 화면에 쓰는 식별 불가능한 표시 (반·번호·이름 모두 숨김) */
+var MASK_BADGE = '비공개';
+var MASK_NAME = '익명';
+function dispName(it, forceReal){
+  if (forceReal || !isMaskOn()) return String((it && it.student_name) || '');
+  return MASK_NAME;
+}
+function dispBadge(it, forceReal){
+  if (forceReal || !isMaskOn()) return classLabel(classKeyOf(it)) + ' ' + it.student_no + '번';
+  return MASK_BADGE;
+}
+function dispCls(it, forceReal){
+  if (forceReal || !isMaskOn()) return classKeyOf(it);
+  return 'masked';
 }
 function limitMessage(){
   return '이미 ' + CONFIG.MAX_PER_STUDENT + '장을 올렸어요. 한 사람은 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 올릴 수 있어요. (선생님이 반려한 작품이 있으면 다시 올릴 수 있어요)';
 }
 function loadPrefs(){
+  state.maskNames = !!CONFIG.MASK_NAMES;
   try {
-    var p = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY) || '{}');
-    if (typeof p.maskNames === 'boolean') state.maskNames = p.maskNames;
+    var rawNew = localStorage.getItem(CONFIG.PREFS_KEY);
+    var p = JSON.parse(rawNew || '{}');
+    // v2 저장값이 있을 때만 가리기 설정을 이어받아요. v1의 '이름 가리기 OFF'는 이어받지 않아요(기본 가림부터 시작).
+    if (rawNew && typeof p.maskNames === 'boolean') state.maskNames = p.maskNames;
     if (p.sort === 'likes' || p.sort === 'recent') state.sort = p.sort;
-  } catch(e){}
-  if (typeof state.maskNames !== 'boolean') state.maskNames = !!CONFIG.MASK_NAMES;
+    else {
+      var old = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY_V1) || '{}');
+      if (old.sort === 'likes' || old.sort === 'recent') state.sort = old.sort;
+    }
+  } catch(e){ state.maskNames = !!CONFIG.MASK_NAMES; }
 }
 function savePrefs(){
   try { localStorage.setItem(CONFIG.PREFS_KEY, JSON.stringify({ maskNames: !!state.maskNames, sort: state.sort })); } catch(e){}
@@ -1346,6 +1426,7 @@ function openOverlay(el){
   if (!el) return;
   el.hidden = false;
   if (overlayStack.indexOf(el) === -1) overlayStack.push(el);
+  el.style.zIndex = String(100 + overlayStack.length);   // 나중에 연 모달(관리 위 QR·확대 보기 등)이 항상 맨 위에 보이게
   document.body.classList.add('no-scroll');
   var target = el.querySelector('[data-autofocus]');
   if (!target && el === lightboxOverlay) target = $('.lb-close', el);
@@ -1423,19 +1504,26 @@ function updateMaskUI(){
     if (!el) return;
     el.setAttribute('aria-checked', on ? 'true' : 'false');
     el.disabled = forced;
-    if (forced) el.title = '선생님 설정(서버)에서 이름 가리기가 켜져 있어요';
+    if (forced) el.title = '선생님 설정(서버)에서 반·이름 가리기가 켜져 있어요';
     else el.removeAttribute('title');
   });
+  var s = $('#searchInput');
+  if (s){
+    s.placeholder = on ? '제목으로 찾기' : '번호·이름 찾기';
+    s.setAttribute('aria-label', on ? '작품 제목으로 찾기' : '번호나 이름으로 찾기');
+  }
 }
 
 function visibleItems(){
   var q = state.query.trim().toLowerCase();
-  var isNum = /^\d+$/.test(q);
+  var masked = isMaskOn();
+  var isNum = !masked && /^\d+$/.test(q);
   var list = state.items.filter(function(it){
     if (state.classKey !== 'all' && classKeyOf(it) !== state.classKey) return false;
     if (q){
-      var nameHit = String(it.student_name || '').toLowerCase().indexOf(q) !== -1;
       var titleHit = String(it.title || '').toLowerCase().indexOf(q) !== -1;
+      if (masked) return titleHit;   // 가리기 ON: 제목으로만 검색 (이름·번호 역추적 차단)
+      var nameHit = String(it.student_name || '').toLowerCase().indexOf(q) !== -1;
       var numHit = isNum && String(it.student_no).indexOf(q) === 0;
       if (!nameHit && !titleHit && !numHit) return false;
     }
@@ -1491,22 +1579,26 @@ function applyLikeButton(btn, it){
 }
 
 function cardHTML(it, idx, rank){
+  var masked = isMaskOn();
   var ck = classKeyOf(it), n = it.student_no;
   var nm = dispName(it);
+  var badge = dispBadge(it);
+  var dc = dispCls(it);
   var src = imageSrc(it);
   var fid = it.file_id ? ' data-file-id="' + esc(it.file_id) + '"' : '';
   var demoMark = it.is_demo ? '<span class="demo-chip" title="체험판 예시 작품">예시</span>' : '';
   var gridDemo = it.is_demo ? '<span class="grid-demo" title="체험판 예시 작품">예시</span>' : '';
-  var gridText = (state.classKey === 'all' ? esc(classLabel(ck)) + '·' : '') + n + '번 ' + esc(nm);
-  var label = classLabel(ck) + ' ' + n + '번 ' + nm + ' 작품 크게 보기';
+  var gridText = masked ? esc(MASK_NAME) : ((state.classKey === 'all' ? esc(classLabel(ck)) + '·' : '') + n + '번 ' + esc(nm));
+  var label = masked ? ('익명 작품 크게 보기') : (classLabel(ck) + ' ' + n + '번 ' + nm + ' 작품 크게 보기');
+  var imgAlt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
   var rankHtml = rank ? '<span class="rank-badge r' + rank + '" title="좋아요 ' + rank + '위">' + rank + '위</span>' : '';
-  return '<article class="card" role="button" tabindex="0" data-idx="' + idx + '" data-id="' + esc(it.id) + '" data-cls="' + esc(ck) + '" aria-label="' + esc(label) + '">' +
+  return '<article class="card" role="button" tabindex="0" data-idx="' + idx + '" data-id="' + esc(it.id) + '" data-cls="' + esc(dc) + '" aria-label="' + esc(label) + '">' +
     '<div class="card-img">' +
-      '<img src="' + src + '" alt="' + esc(nm) + '의 팬 캐릭터" loading="lazy" decoding="async"' + fid + ' onerror="window.handleImgError(this)">' +
+      '<img src="' + src + '" alt="' + esc(imgAlt) + '" loading="lazy" decoding="async"' + fid + ' onerror="window.handleImgError(this)">' +
       gridDemo + rankHtml + likeButtonHTML(it) +
     '</div>' +
     '<div class="card-body">' +
-      '<div class="card-badge-row"><span class="badge" data-cls="' + esc(ck) + '">' + esc(classLabel(ck)) + ' ' + n + '번</span>' + demoMark + '</div>' +
+      '<div class="card-badge-row"><span class="badge" data-cls="' + esc(dc) + '">' + esc(badge) + '</span>' + demoMark + '</div>' +
       '<div class="card-name"><span class="nm">' + esc(nm) + '</span><span class="gm">' + gridText + '</span></div>' +
       '<p class="card-title">' + esc(it.title || '') + '</p>' +
     '</div>' +
@@ -1556,7 +1648,7 @@ function renderGallery(){
       $('#emptyBtn').dataset.action = 'upload';
     } else {
       $('#emptyTitle').textContent = '찾는 작품이 없어요';
-      $('#emptyText').textContent = '번호나 이름을 다시 확인해 보세요.';
+      $('#emptyText').textContent = isMaskOn() ? '작품 제목을 다시 확인해 보세요. (가리기 켜짐 · 제목으로만 검색돼요)' : '번호나 이름을 다시 확인해 보세요.';
       $('#emptyBtn').textContent = '검색·필터 지우기';
       $('#emptyBtn').dataset.action = 'clear';
     }
@@ -1634,7 +1726,7 @@ function toggleMask(){
   state.maskNames = !state.maskNames;
   savePrefs();
   updateMaskUI();
-  toast(state.maskNames ? '이름 가리기를 켰어요 · 이름이 가려져 보여요' : '이름 가리기를 껐어요 · 이름이 그대로 보여요');
+  toast(state.maskNames ? '반·이름 가리기를 켰어요 · 반·번호·이름이 가려져요' : '반·이름 가리기를 껐어요 · 반·번호·이름이 그대로 보여요');
   renderGallery();
   if (state.adminUnlocked && !$('#adminMain').hidden) renderAdmin(true);
 }
@@ -1654,25 +1746,28 @@ window.handleImgError = function(img){
 /* =========================================================
    라이트박스
    ========================================================= */
-function openLightbox(list, index){
+function openLightbox(list, index, isAdmin){
   state.lbList = list;
   state.lbIndex = index;
+  state.lbAdmin = !!isAdmin;
   updateLightbox();
   openOverlay($('#lightboxOverlay'));
 }
 function updateLightbox(){
   var it = state.lbList[state.lbIndex];
   if (!it) return;
-  var ck = classKeyOf(it), nm = dispName(it);
+  var forceReal = !!state.lbAdmin;
+  var masked = isMaskOn() && !forceReal;
+  var ck = classKeyOf(it), nm = dispName(it, forceReal);
   var img = $('#lbImg');
   img.src = imageSrc(it);
-  img.alt = nm + '의 팬 캐릭터';
+  img.alt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
   if (it.file_id){ img.dataset.fileId = it.file_id; img.dataset.fb = '0'; }
   else { delete img.dataset.fileId; img.dataset.fb = '0'; }
   img.onerror = function(){ window.handleImgError(img); };
   var badge = $('#lbBadge');
-  badge.textContent = classLabel(ck) + ' ' + it.student_no + '번';
-  badge.setAttribute('data-cls', ck);
+  badge.textContent = dispBadge(it, forceReal);
+  badge.setAttribute('data-cls', dispCls(it, forceReal));
   $('#lbName').textContent = nm;
   $('#lbTitle').textContent = it.title ? '“' + it.title + '”' : '';
   $('#lbTitle').hidden = !it.title;
@@ -2120,7 +2215,7 @@ function renderAdmin(keepScroll){
 }
 
 function adminCardHTML(it, idx){
-  var ck = classKeyOf(it), nm = dispName(it);
+  var ck = classKeyOf(it), nm = dispName(it, true);   // 선생님 관리 화면은 가리기와 상관없이 항상 원래 반·번호·이름
   var src = imageSrc(it);
   var fid = it.file_id ? ' data-file-id="' + esc(it.file_id) + '"' : '';
   var demo = it.is_demo ? '<span class="demo-chip">예시</span>' : '';
@@ -2221,6 +2316,7 @@ function renderAdminLinks(body){
     { label: '5-2 전용', q: '?class=5-2&upload=1', color: 'var(--c52)' }
   ];
   var html = '<div class="links-panel">';
+  html += '<button type="button" class="btn btn-primary btn-block" id="adminQrOpenBtn">📱 교실 QR 띄우기</button>';
   if (!base){
     html += '<div class="panel-note warn">지금은 체험판 파일로 열려 있어서 실제 배포 주소가 아직 없어요. GitHub Pages에 올린 뒤 아래 모양의 주소로 QR을 만들면 돼요.</div>';
   } else {
@@ -2235,7 +2331,7 @@ function renderAdminLinks(body){
       '</div></div>';
   });
   html += '<div class="qr-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v3M17 20.5h3.5M13.5 20.5h.5"/></svg>' +
-    '<div><strong>QR 코드 만들기</strong>배포한 주소를 복사해서 네이버 “QR 코드” 만들기나 브라우저의 QR 기능에 넣으면 끝! 인쇄해서 교실 문이나 칠판에 붙여 주세요.</div></div>';
+    '<div><strong>교실 QR 띄우기</strong>위 버튼을 누르면 반별 QR 코드가 바로 크게 떠요. 선생님 관리에서 열면 입장 코드 안내도 함께 보여요. 인쇄해서 교실 문이나 칠판에 붙여 주세요.</div></div>';
   html += '<div class="drive-tree"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7z"/></svg>Google 드라이브 저장 구조</strong>' +
     '<div class="tree">AI_팬톡_캐릭터_모음\n├ 3학년 / 4-1 / 4-2 / 5-1 / 5-2   (사진 파일)\n└ 제출 기록: 구글 시트 <code>Submissions</code>\n   (대기 → 승인 → 공개 / 반려·삭제 기록 + likes 좋아요 수)</div></div>';
   if (IS_DEMO){
@@ -2258,6 +2354,306 @@ async function copyText(text){
     ta.remove();
     return ok;
   } catch(e){ return false; }
+}
+
+/* =========================================================
+   교실 QR 코드 (외부 CDN 없이 내장 SVG로 즉시 그림)
+   - 표준 QR 코드(모델 2 · 바이트 모드 · 오류정정 M · 조용한 가장자리 4모듈)의 모듈 배열을
+     HTML에 미리 만들어 넣었어요. 인터넷/CDN이 막혀도 버튼을 누르는 즉시 화면에서 QR이 그려집니다.
+   - 주소를 바꾸면 아래 QR_BASE와 QR_MODULES를 새로 만들어 주세요.
+   ========================================================= */
+var QR_BASE = 'https://faceyi77-oss.github.io/ai-fantalk-gallery/';
+var QR_LINKS = {
+  'all': { q: '?upload=1', tab: '전체', label: '전체 공용 업로드', target: '작품 올리기' },
+  '3':   { q: '?class=3&upload=1', tab: '3학년', label: '3학년 업로드', target: '3학년 작품 올리기' },
+  '4-1': { q: '?class=4-1&upload=1', tab: '4-1', label: '4-1 업로드', target: '4-1 작품 올리기' },
+  '4-2': { q: '?class=4-2&upload=1', tab: '4-2', label: '4-2 업로드', target: '4-2 작품 올리기' },
+  '5-1': { q: '?class=5-1&upload=1', tab: '5-1', label: '5-1 업로드', target: '5-1 작품 올리기' },
+  '5-2': { q: '?class=5-2&upload=1', tab: '5-2', label: '5-2 업로드', target: '5-2 작품 올리기' }
+};
+var QR_MODULES = {
+  'all': { size: 33, rows: [
+      '111111100011000010111001001111111',
+      '100000100111000110100110001000001',
+      '101110101000001100111100101011101',
+      '101110101110000001011011101011101',
+      '101110101001011110111001001011101',
+      '100000101111111001001100001000001',
+      '111111101010101010101010101111111',
+      '000000001011001010001110100000000',
+      '101111100110010001000000001111100',
+      '111010010010010011110011001101101',
+      '100110111111111100001110000010100',
+      '101100000001110010110100010011110',
+      '011101111101101001001010110111001',
+      '100010000011000101111101001001011',
+      '101011101000000110101010011101110',
+      '111011010111000100011111011001100',
+      '100000111101001101011000110110001',
+      '000101010111110001011111001101101',
+      '110001110010000101001110011110110',
+      '001001001100001000010111100111110',
+      '100000101000000111001010110011000',
+      '101010001001000000110111001001101',
+      '100101110101101110001010010110010',
+      '101100000011110110111110001011111',
+      '101101101100101001011001111110001',
+      '000000001001110010111100100010101',
+      '111111100101000110101001101010110',
+      '100000101110110110011101100011111',
+      '101110101010100111010010111111011',
+      '101110101001101001110011110010111',
+      '101110101010110100101110101101100',
+      '100000100011101110100110001011100',
+      '111111101011010111010010111100010'
+  ] },
+  '3': { size: 37, rows: [
+      '1111111000001110111010001000001111111',
+      '1000001000010000000101000111101000001',
+      '1011101010001001000111001010001011101',
+      '1011101010001000010100101101101011101',
+      '1011101011001111001100110000001011101',
+      '1000001011111100101010101111101000001',
+      '1111111010101010101010101010101111111',
+      '0000000011011101100000000000100000000',
+      '1011111000001100001111100111101111100',
+      '1010110100100111100001011110000100110',
+      '0011101110111010010011100011111111011',
+      '0111100010001100101001100011100110001',
+      '1000101111010000010000110110111011111',
+      '1111010000010100011111010000000100000',
+      '0000011000011101110011000011101111011',
+      '1111110010011000011001101011010110011',
+      '1101111111011100100001010110111110101',
+      '0110110101011001001011111110000000110',
+      '1000111110100111101100001111101111011',
+      '1111110000010001000111000010011110001',
+      '1101101100111001010100001111011011100',
+      '0000110110000110101110010010100001000',
+      '1011011110001101001010100001110111011',
+      '0101000101011101100110010001001110010',
+      '1011011110011000001111101110111010111',
+      '1111000110110101110000010000100000000',
+      '1001001011010110010010100101101100011',
+      '1001100110000010101001001010010010010',
+      '1001111000001100010000101111111110101',
+      '0000000011000110110101010110100011000',
+      '1111111000001111110011001010101010111',
+      '1000001011101001011111110000100011011',
+      '1011101011111111100101011111111110110',
+      '1011101010001111001010110000011011001',
+      '1011101010010111100101000100000001111',
+      '1000001000111111001111110010101010001',
+      '1111111011011001010100111100011010111'
+  ] },
+  '4-1': { size: 37, rows: [
+      '1111111001100011011010111000001111111',
+      '1000001000110111100101001111001000001',
+      '1011101010111101100111000011101011101',
+      '1011101011101010110100101101101011101',
+      '1011101010001000101100110100001011101',
+      '1000001010111101001011101011101000001',
+      '1111111010101010101010101010101111111',
+      '0000000011100001100001100010100000000',
+      '1011111000101101001110001101101111100',
+      '0001100000001111100001110110000100110',
+      '0010001110111000010011100011111111011',
+      '0000100011001010101001101011100110001',
+      '1000111010111000010000100110111011111',
+      '1000110101010010011111010000000100000',
+      '0111111000111001110011000001101111011',
+      '1000000001000010011001101011010110011',
+      '0110101111001100100001011100111110101',
+      '1011000011110111001011010100000000110',
+      '1010011100000111101100000111101111011',
+      '1011010000110011000111010010011110001',
+      '0000101110011011010100011111011011100',
+      '0000110011100000101110010010100001000',
+      '0101001001111011001010100111110111011',
+      '0101110110110101100110010001001110010',
+      '1100011100100110001111101110111010111',
+      '1100000100100001110000010010100000000',
+      '1000111111010110010010101101101100011',
+      '1011110011001110101001000010010010011',
+      '1001011111110010010000111111111110111',
+      '0000000010010100110101010010100011000',
+      '1111111001110111110011001010101010111',
+      '1000001011100001011111110010100011011',
+      '1011101010001111100101011111111110110',
+      '1011101011111111001010110010011011001',
+      '1011101010000101100101001100000001111',
+      '1000001001100001001111101010101010001',
+      '1111111011101101010100101100011010111'
+  ] },
+  '4-2': { size: 37, rows: [
+      '1111111001010000111010111000001111111',
+      '1000001000111110000101001111001000001',
+      '1011101010100100100111000011101011101',
+      '1011101011111010110100101101101011101',
+      '1011101010001000101100110100001011101',
+      '1000001011011101001011101011101000001',
+      '1111111010101010101010101010101111111',
+      '0000000010100011100001100010100000000',
+      '1011111001100111001110001101101111100',
+      '0001100110011101100001110110000100110',
+      '0000001010100000010011100011111111011',
+      '0011100111000010101001101011100110001',
+      '1000111110101000010000100110111011111',
+      '0000110100010010011111010000000100000',
+      '1011001000111111110011000101101111011',
+      '0000100000000100011001101001010110011',
+      '1111111110000010100001011100111110101',
+      '1101010111111111001011010100000000110',
+      '1001011100011111101100000111101111011',
+      '1000010000111011000111010010011110001',
+      '0010101010001011010100011111011011100',
+      '1000110011100100101110010010100001000',
+      '1101001001111001001010100111110111011',
+      '1101110110110101100110010001001110010',
+      '0000111111101100001111101110111010111',
+      '1100000100001011110000010010100000000',
+      '1001111001011110010010101101101100011',
+      '1011110011010110101001000010010010011',
+      '1011011011100010010000111111111110111',
+      '0000000010010000110101010010100011000',
+      '1111111001010001110011001010101010111',
+      '1000001010100001011111110010100011011',
+      '1011101011001001100101011111111110110',
+      '1011101011001101001010110010011011001',
+      '1011101010001101100101001100000001111',
+      '1000001001111001001111101010101010001',
+      '1111111011101101010100101100011010111'
+  ] },
+  '5-1': { size: 37, rows: [
+      '1111111001010011111010111000001111111',
+      '1000001000111111000101001111101000001',
+      '1011101010111101100111000011101011101',
+      '1011101011111011110100101101101011101',
+      '1011101011001000101100110100001011101',
+      '1000001010011011001011101011101000001',
+      '1111111010101010101010101010101111111',
+      '0000000011100011100001100010100000000',
+      '1011111000000011001110001101101111100',
+      '0100100000101111100001110110000100110',
+      '0010001000101000010011100011111111011',
+      '0001100111011010101001101011100110001',
+      '1000111010101000010000100110111011111',
+      '1000010101010110011111010000000100000',
+      '1111001000111101110011000001101111011',
+      '0100110000000100011001101011010110011',
+      '1010111100001010100001011100111110101',
+      '1001000001010111001011010100000000110',
+      '1010011110011111101100000111101111011',
+      '1010010110101011000111010010011110001',
+      '0000101010011011010100011111011011100',
+      '1000110010100000101110010010100001000',
+      '0001111001011111001010100111110111011',
+      '0001110111110101100110010001001110010',
+      '1101011111101100001111101110111010111',
+      '1010010000110001110000010010100000000',
+      '1000111111000110010010101101101100011',
+      '1011110011000110101001000010010010011',
+      '1001011011100010010000111111111110111',
+      '0000000011010000110101010010100011000',
+      '1111111001110111110011001010101010111',
+      '1000001010100001011111110010100011011',
+      '1011101011100011100101011111111110110',
+      '1011101011111111001010110010011011001',
+      '1011101010001101100101001100000001111',
+      '1000001001101001001111101010101010001',
+      '1111111011111101010100101100011010111'
+  ] },
+  '5-2': { size: 37, rows: [
+      '1111111001100000011010111000001111111',
+      '1000001000110110100101001111101000001',
+      '1011101010100100100111000011101011101',
+      '1011101011101011110100101101101011101',
+      '1011101011001000101100110100001011101',
+      '1000001011111011001011101011101000001',
+      '1111111010101010101010101010101111111',
+      '0000000010100001100001100010100000000',
+      '1011111001001001001110001101101111100',
+      '0100100110111101100001110110000100110',
+      '0000001100110000010011100011111111011',
+      '0010100011010010101001101011100110001',
+      '1000111110111000010000100110111011111',
+      '0000010100010110011111010000000100000',
+      '0011111000111011110011000101101111011',
+      '1100010001000010011001101001010110011',
+      '0011101101000100100001011100111110101',
+      '1111010101011111001011010100000000110',
+      '1001011110000111101100000111101111011',
+      '1001010110100011000111010010011110001',
+      '0010101110001011010100011111011011100',
+      '0000110010100100101110010010100001000',
+      '1001111001011101001010100111110111011',
+      '1001110111110101100110010001001110010',
+      '0001111100100110001111101110111010111',
+      '1010010000011011110000010010100000000',
+      '1001111001001110010010101101101100011',
+      '1011110011011110101001000010010010011',
+      '1011011111110010010000111111111110111',
+      '0000000011010100110101010010100011000',
+      '1111111001010001110011001010101010111',
+      '1000001011100001011111110010100011011',
+      '1011101010100101100101011111111110110',
+      '1011101011001101001010110010011011001',
+      '1011101010000101100101001100000001111',
+      '1000001001110001001111101010101010001',
+      '1111111011111101010100101100011010111'
+  ] }
+};
+var qrState = { classKey: 'all', showPin: false };
+function qrUrlFor(k){ var l = QR_LINKS[k] || QR_LINKS['all']; return QR_BASE + l.q; }
+function qrPathD(m){
+  var n = m.size, rows = m.rows, d = '';
+  for (var y = 0; y < n; y++){
+    var row = rows[y], x = 0;
+    while (x < n){
+      if (row.charAt(x) === '1'){
+        var x0 = x;
+        while (x < n && row.charAt(x) === '1') x++;
+        d += 'M' + (x0 + 4) + ' ' + (y + 4) + 'h' + (x - x0) + 'v1h-' + (x - x0) + 'z';
+      } else x++;
+    }
+  }
+  return d;
+}
+function qrSvgHTML(k){
+  var m = QR_MODULES[k] || QR_MODULES['all'];
+  var vb = m.size + 8;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" shape-rendering="crispEdges" role="img" aria-label="업로드 링크 QR 코드">' +
+    '<rect width="' + vb + '" height="' + vb + '" fill="#FFFFFF"/>' +
+    '<path d="' + qrPathD(m) + '" fill="#101322"/></svg>';
+}
+function renderQr(k){
+  if (!QR_LINKS[k]) k = 'all';
+  qrState.classKey = k;
+  var link = QR_LINKS[k];
+  $$('#qrTabs .qr-tab').forEach(function(b){
+    var act = b.dataset.qrClass === k;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-selected', act ? 'true' : 'false');
+  });
+  var box = $('#qrBox');
+  box.innerHTML = qrSvgHTML(k);
+  box.setAttribute('aria-label', link.label + ' 링크 QR 코드');
+  $('#qrCaption').innerHTML = esc(link.label) + '<span>학생이 찍으면 ' + esc(link.target) + ' 화면이 바로 열려요</span>';
+  $('#qrUrl').textContent = qrUrlFor(k);
+  var pinNote = $('#qrPinNote');
+  if (qrState.showPin && QR_LINKS[k]){
+    pinNote.innerHTML = '입장 코드: <b>' + esc(CONFIG.CLASS_PIN) + '</b>';   // 선생님 관리에서 열었을 때만 표시
+    pinNote.hidden = false;
+  } else {
+    pinNote.innerHTML = '';
+    pinNote.hidden = true;
+  }
+}
+function openQr(classKey, showPin){
+  qrState.showPin = (showPin === true);   // 기본(헤더 버튼)은 입장 코드를 노출하지 않음
+  renderQr(QR_LINKS[classKey] ? classKey : 'all');
+  openOverlay($('#qrOverlay'));
+  setTimeout(function(){ try { var t = $('#qrTabs .qr-tab.active'); if (t) t.focus({ preventScroll: true }); } catch(e){} }, 60);
 }
 
 /* =========================================================
@@ -2367,6 +2763,17 @@ function bindEvents(){
   $('#uploadBtn').addEventListener('click', openUpload);
   $('#adminBtn').addEventListener('click', openAdmin);
   $('#retryBtn').addEventListener('click', refreshGallery);
+  // 교실 QR 코드 (헤더 버튼은 입장 코드를 노출하지 않음)
+  $('#qrBtn').addEventListener('click', function(){ openQr(state.classKey, false); });
+  $('#qrTabs').addEventListener('click', function(e){
+    var b = e.target.closest('[data-qr-class]');
+    if (!b) return;
+    renderQr(b.dataset.qrClass);
+  });
+  $('#qrCopyBtn').addEventListener('click', function(){
+    var url = $('#qrUrl').textContent;
+    copyText(url).then(function(ok){ toast(ok ? '링크를 복사했어요' : '복사하지 못했어요. 길게 눌러 복사해 주세요'); });
+  });
 
   // 닫기 버튼들 (data-close)
   document.addEventListener('click', function(e){
@@ -2376,6 +2783,7 @@ function bindEvents(){
     if (which === 'upload') closeOverlay($('#uploadOverlay'));
     else if (which === 'admin') closeOverlay($('#adminOverlay'));
     else if (which === 'lightbox') closeOverlay($('#lightboxOverlay'));
+    else if (which === 'qr') closeOverlay($('#qrOverlay'));
   });
 
   // 바깥 누르면 닫기
@@ -2386,9 +2794,10 @@ function bindEvents(){
       else if (el === $('#uploadOverlay')) closeOverlay(el);
       else if (el === $('#adminOverlay')) closeOverlay(el);
       else if (el === $('#lightboxOverlay')) closeOverlay(el);
+      else if (el === $('#qrOverlay')) closeOverlay(el);
     });
   }
-  ['#uploadOverlay', '#lightboxOverlay', '#adminOverlay', '#confirmOverlay'].forEach(function(s){ backdrop($(s)); });
+  ['#uploadOverlay', '#lightboxOverlay', '#adminOverlay', '#confirmOverlay', '#qrOverlay'].forEach(function(s){ backdrop($(s)); });
 
   // 라이트박스 이동
   $('#lbPrev').addEventListener('click', function(){ stepLightbox(-1); });
@@ -2457,6 +2866,7 @@ function bindEvents(){
 
   // 선생님 관리: 본문 버튼들
   $('#adminBody').addEventListener('click', function(e){
+    if (e.target.closest('#adminQrOpenBtn')){ openQr(state.adminClass !== 'all' ? state.adminClass : 'all', true); return; }
     var classBtn = e.target.closest('[data-admin-class]');
     if (classBtn){
       var ck = classBtn.dataset.adminClass;
@@ -2485,7 +2895,7 @@ function bindEvents(){
     if (zoomBtn){
       var list = currentAdminItems();
       var idx = Number(zoomBtn.dataset.zoom);
-      if (list[idx]) openLightbox(list, idx);
+      if (list[idx]) openLightbox(list, idx, true);
       return;
     }
     var copyBtn = e.target.closest('[data-copy]');
