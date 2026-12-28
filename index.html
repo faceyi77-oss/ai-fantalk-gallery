@@ -788,7 +788,7 @@ h1,h2,h3,p{margin:0}
   </div>
 
   <footer class="site-footer">
-    <div>선생님이 확인(승인)한 작품만 보여요 · AI 팬톡 팬 캐릭터 갤러리</div>
+    <div>바로 공개되는 갤러리 · AI 팬톡 팬 캐릭터 갤러리</div>
     <div class="demo-only">지금은 체험판이에요. 예시 작품으로 미리 보고 있어요.</div>
   </footer>
 </main>
@@ -878,7 +878,7 @@ h1,h2,h3,p{margin:0}
 
           <div class="notice">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.6-3 7.8-7 9.3-4-1.5-7-4.7-7-9.3V6l7-3z"/><path d="M9 12l2.1 2.1L15 10"/></svg>
-            <span>선생님이 확인(승인)한 뒤에 갤러리에 공개돼요.</span>
+            <span>저장하면 갤러리에 바로 공개돼요!</span>
           </div>
 
           <div class="form-error" id="uploadError" role="alert" hidden></div>
@@ -886,7 +886,7 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="sheet-foot">
         <button type="submit" form="uploadForm" id="submitUpload" class="btn btn-primary btn-block btn-lg">
-          <span>작품 올리기</span>
+          <span>저장하고 올리기</span>
         </button>
       </div>
     </div>
@@ -1697,7 +1697,7 @@ function stepLightbox(dir){
    작품 올리기
    ========================================================= */
 var uploadState = { classKey: null, image: null, busy: false, uploaded: false, count: null, countFor: '', lastCount: null, lastLimit: null };
-var SUBMIT_LABEL = '작품 올리기';
+var SUBMIT_LABEL = '저장하고 올리기';
 var limitTimer = null, limitSeq = 0;
 
 function setFieldError(fieldName, msg){
