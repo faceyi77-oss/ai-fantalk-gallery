@@ -197,6 +197,21 @@ h1,h2,h3,p{margin:0}
 .toggle-pill[aria-checked="true"] .tg-track{background:var(--indigo)}
 .toggle-pill[aria-checked="true"] .tg-knob{transform:translateX(14px)}
 .toggle-pill:disabled{opacity:.75; cursor:default}
+/* 익명 잠금 자물쇠 버튼 — 반·이름 가리기 토글 바로 옆 */
+.mask-group{display:inline-flex; align-items:center; gap:6px; flex:none}
+.lock-btn{
+  width:44px; height:44px; flex:none; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:999px; border:1.5px solid #23243F; background:#23243F; color:#fff; padding:0;
+  box-shadow:0 6px 14px -6px rgba(35,36,63,.6);
+  transition:background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.lock-btn .lock-ico{display:block; font-size:20px; line-height:1}
+.lock-btn:hover{background:#34365C}
+.lock-btn:active{transform:scale(.94)}
+.lock-btn.open{background:#E3F8F0; border-color:#8FD9C0; box-shadow:0 6px 14px -8px rgba(15,169,122,.55)}
+.lock-btn.open:hover{background:#D2F3E7}
+.mask-group.locked .toggle-pill{border-color:#C9C7F5; background:var(--indigo-50)}
 .view-toggle{display:flex; gap:2px; background:#EFEDFB; border-radius:16px; padding:3px; height:50px; flex:none; margin-left:auto}
 .view-toggle button{
   display:inline-flex; align-items:center; justify-content:center; gap:5px;
@@ -586,6 +601,18 @@ h1,h2,h3,p{margin:0}
 .qr-pin b{font-size:16px; letter-spacing:.1em; color:var(--indigo-700)}
 .qr-help{font-size:12px; font-weight:700; color:var(--ink-3); text-align:center; line-height:1.45}
 
+/* ===== 선생님 PIN 잠금 해제 모달 ===== */
+.pin-sheet{max-width:400px}
+.pin-lock-body{display:flex; flex-direction:column; align-items:center; text-align:center; padding:4px 20px calc(22px + env(safe-area-inset-bottom, 0px)); gap:6px}
+.pin-lock-art{width:66px; height:66px; border-radius:22px; background:var(--indigo-50); display:grid; place-items:center; font-size:32px; line-height:1; margin:2px 0 6px}
+.pin-lock-note{font-size:13.5px; font-weight:700; color:var(--ink-2); line-height:1.55; margin-bottom:6px}
+.pin-lock-note b{color:var(--indigo-700)}
+.pin-lock-body .field-label{justify-content:center; width:100%}
+.pin-lock-body .pin-input{width:100%}
+.pin-lock-body .field-error{width:100%; text-align:left}
+#lockPinBtn{margin-top:14px}
+.pin-lock-help{font-size:12px; font-weight:600; color:var(--ink-3); margin-top:10px; line-height:1.5}
+
 /* ===== 확인 대화상자 / 토스트 ===== */
 #confirmOverlay{z-index:220}
 .confirm-card{
@@ -650,6 +677,7 @@ h1,h2,h3,p{margin:0}
   #maskToggle .tg-track{width:30px; height:18px}
   #maskToggle .tg-knob{width:14px; height:14px}
   #maskToggle[aria-checked="true"] .tg-knob{transform:translateX(12px)}
+  .mask-group{gap:5px}
   .view-toggle{height:48px; margin-left:0}
   .view-toggle button{padding:0 9px; font-size:12.5px}
   .vt-full{display:none}
@@ -764,9 +792,9 @@ h1,h2,h3,p{margin:0}
   </nav>
 
   <section class="filter-bar" aria-label="작품 찾기와 보기 방식">
-    <label class="search-box">
+    <label class="search-box" id="searchBox" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="searchInput" type="search" placeholder="제목으로 찾기" aria-label="작품 제목으로 찾기" autocomplete="off" enterkeyhint="search">
+      <input id="searchInput" type="search" placeholder="익명 모드에서는 검색이 잠겨 있어요" aria-label="익명 모드에서는 검색이 잠겨 있어요" autocomplete="off" enterkeyhint="search" disabled>
       <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기" hidden>×</button>
     </label>
     <div class="sort-toggle" id="sortToggle" role="group" aria-label="정렬 방식">
@@ -788,10 +816,13 @@ h1,h2,h3,p{margin:0}
   <div class="gallery-meta">
     <p id="resultSummary" aria-live="polite">불러오는 중…</p>
     <div class="meta-right">
-      <button type="button" class="toggle-pill" id="maskToggle" role="switch" aria-checked="true" aria-label="반·이름 가리기">
-        <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
-        <span class="tg-text">반·이름 가리기</span>
-      </button>
+      <div class="mask-group locked" id="maskGroup" role="group" aria-label="익명 잠금과 반·이름 가리기">
+        <button type="button" class="toggle-pill" id="maskToggle" role="switch" aria-checked="true" aria-label="반·이름 가리기 (선생님 PIN 잠금)" title="선생님 PIN을 넣어야 바꿀 수 있어요">
+          <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
+          <span class="tg-text">반·이름 가리기</span>
+        </button>
+        <button type="button" class="lock-btn" id="lockBtn" aria-pressed="true" aria-label="익명 잠금 상태 · 누르면 선생님 PIN 입력" title="익명 잠금 · 선생님 PIN으로 열기"><span class="lock-ico" aria-hidden="true">🔒</span></button>
+      </div>
       <span class="demo-banner demo-only" title="지금은 체험판이라 예시 작품이 보여요">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         체험판 · 예시 작품
@@ -1038,13 +1069,38 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="관리 메뉴"></div>
       <div class="admin-settings" id="adminSettings">
-        <button type="button" class="toggle-pill" id="adminMaskToggle" role="switch" aria-checked="true">
+        <button type="button" class="toggle-pill" id="adminMaskToggle" role="switch" aria-checked="true" aria-label="반·이름 가리기">
           <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
           <span class="tg-text">반·이름 가리기</span>
         </button>
-        <span class="admin-settings-hint">켜면 갤러리에서 반·번호·이름이 가려져요 · 선생님 관리 화면은 항상 원래대로 보여요</span>
+        <span class="admin-settings-hint">켜면 갤러리에서 반·번호·이름·제목이 익명으로 보여요 · 선생님 관리 화면은 항상 원래대로 보여요</span>
       </div>
       <div class="admin-body" id="adminBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 선생님 PIN 잠금 해제 ===== -->
+<div class="overlay" id="pinLockOverlay" hidden>
+  <div class="sheet pin-sheet" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="pinLockTitle">선생님 PIN 확인</h2>
+        <p>반·번호·이름과 작품 제목을 보려면 PIN을 넣어 주세요</p>
+      </div>
+      <button type="button" class="icon-btn" data-close="pinlock" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="pin-lock-body">
+      <div class="pin-lock-art" aria-hidden="true">🔒</div>
+      <p class="pin-lock-note">지금은 <b>익명 보호 중</b>이에요.<br>학생 이름·번호·제목은 선생님 PIN을 넣어야 보여요.</p>
+      <label class="field-label" for="lockPinInput">선생님 PIN</label>
+      <input id="lockPinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" data-autofocus autocomplete="off" aria-describedby="lockPinError">
+      <p class="field-error" id="lockPinError" role="alert"></p>
+      <button type="button" id="lockPinBtn" class="btn btn-primary btn-lg btn-block">잠금 열기</button>
+      <p class="pin-lock-help">PIN을 넣으면 이 화면을 새로고침하기 전까지 원래 정보를 볼 수 있어요.</p>
     </div>
   </div>
 </div>
@@ -1089,7 +1145,7 @@ var CONFIG = {
     { key: '5-1', label: '5-1',  grade: 5, class_no: 1 },
     { key: '5-2', label: '5-2',  grade: 5, class_no: 2 }
   ],
-  MASK_NAMES: true,           // 반·이름 가리기 기본값 (링크를 처음 열면 가려진 상태 · 화면에서 언제든 켜고 끌 수 있어요)
+  MASK_NAMES: true,           // 반·이름 가리기 기본값 (익명 잠금 · 선생님 PIN을 넣기 전에는 항상 가려진 상태)
   MAX_PER_STUDENT: 3,         // 한 사람(같은 반·번호·이름) 최대 업로드 장수
   NO_MIN: 1, NO_MAX: 35,
   MAX_INTRO: 30,
@@ -1097,7 +1153,8 @@ var CONFIG = {
   IMG_JPEG_QUALITY: 0.82,     // JPEG 품질
   IMG_MAX_MB: 25,             // 원본 사진 최대 크기
   STORAGE_KEY: 'ai_fantalk_board_demo_v2',
-  PREFS_KEY: 'ai_fantalk_board_prefs_v2',        // v2: 반·이름 가리기 기본 ON(이전 v1의 가리기 값은 이어받지 않음)
+  PREFS_KEY: 'ai_fantalk_board_prefs_v3',        // v3: 정렬 설정만 저장 (가림/잠금 상태는 저장하지 않음 · 새로고침하면 항상 익명 잠금)
+  PREFS_KEY_V2: 'ai_fantalk_board_prefs_v2',
   PREFS_KEY_V1: 'ai_fantalk_board_prefs_v1',
   LIKES_KEY: 'ai_fantalk_board_likes_v1'
 };
@@ -1149,10 +1206,11 @@ var state = {
   query: '',
   view: 'card',        // 'card' | 'grid'
   sort: 'recent',      // 'recent' | 'likes'
-  maskNames: true,     // 반·이름 가리기 토글 (localStorage 유지 · 기본 ON)
-  serverMask: false,   // 서버(Code.gs) 마스킹 정책
+  maskNames: true,     // 반·이름 가리기 토글 (선생님 PIN 세션 메모리에서만 바뀜 · 저장하지 않음)
+  serverMask: false,   // (참고용) 서버(Code.gs) 익명 잠금 정책
   likedIds: {},        // 좋아요 누른 작품 id (localStorage 유지)
-  items: [],           // 공개(approved) 작품
+  publicItems: [],     // 공개 API(익명) 작품 목록 — 잠금 상태에서는 이 목록만 화면에 씀
+  items: [],           // 지금 화면에 쓰는 목록 (잠금: 공개 익명 / 선생님 해제: 원본)
   visible: [],         // 지금 화면에 그려진 작품
   loadError: false,
   // 선생님 관리
@@ -1232,7 +1290,15 @@ function maskName(name){
   for (var i = 0; i < s.length - 2; i++) stars += '*';
   return s.charAt(0) + stars + s.charAt(s.length - 1);
 }
-function isMaskOn(){ return !!(state.maskNames || state.serverMask); }
+function isLocked(){ return !state.adminUnlocked; }
+function isMaskOn(){ return isLocked() || !!state.maskNames; }
+function canUnmask(){ return !!state.adminUnlocked; }
+function fileIdOf(it){
+  if (!it) return '';
+  if (it.file_id) return String(it.file_id);
+  var m = /[?&]id=([^&]+)/.exec(String(it.image_url || ''));
+  return m ? m[1] : '';
+}
 /* 가리기 ON일 때 공개 화면에 쓰는 식별 불가능한 표시 (반·번호·이름 모두 숨김) */
 var MASK_BADGE = '비공개';
 var MASK_NAME = '익명';
@@ -1252,21 +1318,19 @@ function limitMessage(){
   return '이미 ' + CONFIG.MAX_PER_STUDENT + '장을 올렸어요. 한 사람은 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 올릴 수 있어요. (선생님이 반려한 작품이 있으면 다시 올릴 수 있어요)';
 }
 function loadPrefs(){
-  state.maskNames = !!CONFIG.MASK_NAMES;
+  state.maskNames = true;   // 항상 익명 잠금으로 시작 — 가림/잠금 상태는 localStorage에 저장하지 않아요(새로고침하면 다시 잠금)
   try {
-    var rawNew = localStorage.getItem(CONFIG.PREFS_KEY);
-    var p = JSON.parse(rawNew || '{}');
-    // v2 저장값이 있을 때만 가리기 설정을 이어받아요. v1의 '이름 가리기 OFF'는 이어받지 않아요(기본 가림부터 시작).
-    if (rawNew && typeof p.maskNames === 'boolean') state.maskNames = p.maskNames;
-    if (p.sort === 'likes' || p.sort === 'recent') state.sort = p.sort;
-    else {
-      var old = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY_V1) || '{}');
-      if (old.sort === 'likes' || old.sort === 'recent') state.sort = old.sort;
-    }
-  } catch(e){ state.maskNames = !!CONFIG.MASK_NAMES; }
+    // 정렬 설정만 이어받아요. (v3 → v2 → v1 순서로 찾음)
+    var p3 = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY) || '{}');
+    var p2 = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY_V2) || '{}');
+    var p1 = JSON.parse(localStorage.getItem(CONFIG.PREFS_KEY_V1) || '{}');
+    var sort = p3.sort || p2.sort || p1.sort;
+    if (sort === 'likes' || sort === 'recent') state.sort = sort;
+  } catch(e){ state.sort = 'recent'; }
 }
 function savePrefs(){
-  try { localStorage.setItem(CONFIG.PREFS_KEY, JSON.stringify({ maskNames: !!state.maskNames, sort: state.sort })); } catch(e){}
+  // 반·이름 가림(익명 해제) 상태는 절대 저장하지 않아요. 정렬 설정만 기억합니다.
+  try { localStorage.setItem(CONFIG.PREFS_KEY, JSON.stringify({ sort: state.sort })); } catch(e){}
 }
 function loadLiked(){
   try {
@@ -1496,21 +1560,56 @@ function updateSortUI(){
   });
 }
 
+/* 지금 화면에 쓸 작품 목록을 고릅니다.
+   - 잠금 상태(비로그인) 또는 선생님이 가림 ON: 공개 API의 익명 목록만 사용
+   - 선생님 PIN 세션 + 가림 OFF: admin_list로 받아 둔 원본(승인분) 사용 */
+function applySource(){
+  var src = (!isMaskOn() && state.adminUnlocked)
+    ? state.allItems.filter(function(it){ return it.status === 'approved'; })
+    : (state.publicItems || []);
+  state.items = src.map(function(it){ var o = {}; for (var k in it) o[k] = it[k]; return o; });
+}
+
 function updateMaskUI(){
+  var locked = isLocked();
   var on = isMaskOn();
-  var forced = !!state.serverMask;
-  ['#maskToggle', '#adminMaskToggle'].forEach(function(sel){
-    var el = $(sel);
-    if (!el) return;
-    el.setAttribute('aria-checked', on ? 'true' : 'false');
-    el.disabled = forced;
-    if (forced) el.title = '선생님 설정(서버)에서 반·이름 가리기가 켜져 있어요';
-    else el.removeAttribute('title');
-  });
-  var s = $('#searchInput');
-  if (s){
-    s.placeholder = on ? '제목으로 찾기' : '번호·이름 찾기';
-    s.setAttribute('aria-label', on ? '작품 제목으로 찾기' : '번호나 이름으로 찾기');
+  var mt = $('#maskToggle');
+  if (mt){
+    mt.setAttribute('aria-checked', on ? 'true' : 'false');
+    mt.disabled = false;
+    mt.setAttribute('aria-label', locked ? '반·이름 가리기 (선생님 PIN 잠금)' : '반·이름 가리기');
+    if (locked) mt.title = '선생님 PIN을 넣어야 바꿀 수 있어요'; else mt.removeAttribute('title');
+  }
+  var mg = $('#maskGroup');
+  if (mg) mg.classList.toggle('locked', locked);
+  var lb = $('#lockBtn');
+  if (lb){
+    var ico = $('.lock-ico', lb);
+    if (ico) ico.textContent = locked ? '🔒' : '🔓';
+    lb.classList.toggle('open', !locked);
+    lb.setAttribute('aria-pressed', locked ? 'true' : 'false');
+    lb.setAttribute('aria-label', locked ? '익명 잠금 상태 · 누르면 선생님 PIN 입력' : '잠금 열림 · 누르면 다시 잠그기');
+    lb.title = locked ? '익명 잠금 · 선생님 PIN으로 열기' : '누르면 바로 다시 잠가요';
+  }
+  var amt = $('#adminMaskToggle');
+  if (amt){
+    amt.setAttribute('aria-checked', on ? 'true' : 'false');
+    amt.disabled = false;
+    amt.removeAttribute('title');
+  }
+  var sb = $('#searchBox'), si = $('#searchInput');
+  if (si){
+    if (on){
+      if (sb) sb.hidden = true;
+      si.disabled = true;
+      si.placeholder = '익명 모드에서는 검색이 잠겨 있어요';
+      si.setAttribute('aria-label', '익명 모드에서는 검색이 잠겨 있어요');
+    } else {
+      if (sb) sb.hidden = false;
+      si.disabled = false;
+      si.placeholder = '번호·이름 찾기';
+      si.setAttribute('aria-label', '번호나 이름으로 찾기');
+    }
   }
 }
 
@@ -1520,24 +1619,26 @@ function visibleItems(){
   var isNum = !masked && /^\d+$/.test(q);
   var list = state.items.filter(function(it){
     if (state.classKey !== 'all' && classKeyOf(it) !== state.classKey) return false;
-    if (q){
+    if (q && !masked){
       var titleHit = String(it.title || '').toLowerCase().indexOf(q) !== -1;
-      if (masked) return titleHit;   // 가리기 ON: 제목으로만 검색 (이름·번호 역추적 차단)
       var nameHit = String(it.student_name || '').toLowerCase().indexOf(q) !== -1;
       var numHit = isNum && String(it.student_no).indexOf(q) === 0;
       if (!nameHit && !titleHit && !numHit) return false;
     }
     return true;
   });
+  function tie(a, b){
+    return (classOrder(classKeyOf(a)) - classOrder(classKeyOf(b))) ||
+      ((Number(a.student_no) || 0) - (Number(b.student_no) || 0)) ||
+      String(a.id).localeCompare(String(b.id));
+  }
   if (state.sort === 'likes'){
     list.sort(function(a, b){
-      return (likesOf(b) - likesOf(a)) || String(b.created_at).localeCompare(String(a.created_at)) ||
-        (classOrder(classKeyOf(a)) - classOrder(classKeyOf(b))) || (a.student_no - b.student_no);
+      return (likesOf(b) - likesOf(a)) || String(b.created_at).localeCompare(String(a.created_at)) || tie(a, b);
     });
   } else {
     list.sort(function(a, b){
-      return String(b.created_at).localeCompare(String(a.created_at)) ||
-        (classOrder(classKeyOf(a)) - classOrder(classKeyOf(b))) || (a.student_no - b.student_no);
+      return String(b.created_at).localeCompare(String(a.created_at)) || tie(a, b);
     });
   }
   return list;
@@ -1568,29 +1669,32 @@ function likeButtonHTML(it, extraClass){
     HEART_SVG + '<span class="like-count">' + likesOf(it) + '</span></button>';
 }
 
-function applyLikeButton(btn, it){
+function applyLikeButton(btn, it, forceReal){
   if (!btn) return;
   var liked = !!state.likedIds[it.id];
   btn.classList.toggle('liked', liked);
   btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
   var cnt = btn.querySelector('.like-count');
   if (cnt) cnt.textContent = likesOf(it);
-  btn.setAttribute('aria-label', dispName(it) + ' 작품에 좋아요 ' + (liked ? '취소' : '누르기') + ' (' + likesOf(it) + '개)');
+  btn.setAttribute('aria-label', dispName(it, forceReal) + ' 작품에 좋아요 ' + (liked ? '취소' : '누르기') + ' (' + likesOf(it) + '개)');
 }
 
 function cardHTML(it, idx, rank){
   var masked = isMaskOn();
-  var ck = classKeyOf(it), n = it.student_no;
+  var ck = classKeyOf(it), n = masked ? '' : it.student_no;
   var nm = dispName(it);
   var badge = dispBadge(it);
   var dc = dispCls(it);
   var src = imageSrc(it);
-  var fid = it.file_id ? ' data-file-id="' + esc(it.file_id) + '"' : '';
+  var fidId = fileIdOf(it);
+  var fid = fidId ? ' data-file-id="' + esc(fidId) + '"' : '';
   var demoMark = it.is_demo ? '<span class="demo-chip" title="체험판 예시 작품">예시</span>' : '';
   var gridDemo = it.is_demo ? '<span class="grid-demo" title="체험판 예시 작품">예시</span>' : '';
   var gridText = masked ? esc(MASK_NAME) : ((state.classKey === 'all' ? esc(classLabel(ck)) + '·' : '') + n + '번 ' + esc(nm));
   var label = masked ? ('익명 작품 크게 보기') : (classLabel(ck) + ' ' + n + '번 ' + nm + ' 작품 크게 보기');
   var imgAlt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
+  // 잠금(가림) 상태에서는 제목을 아예 그리지 않아요 — DOM에 텍스트·빈 줄 모두 남기지 않음
+  var titleHtml = masked ? '' : '<p class="card-title">' + esc(it.title || '') + '</p>';
   var rankHtml = rank ? '<span class="rank-badge r' + rank + '" title="좋아요 ' + rank + '위">' + rank + '위</span>' : '';
   return '<article class="card" role="button" tabindex="0" data-idx="' + idx + '" data-id="' + esc(it.id) + '" data-cls="' + esc(dc) + '" aria-label="' + esc(label) + '">' +
     '<div class="card-img">' +
@@ -1600,7 +1704,7 @@ function cardHTML(it, idx, rank){
     '<div class="card-body">' +
       '<div class="card-badge-row"><span class="badge" data-cls="' + esc(dc) + '">' + esc(badge) + '</span>' + demoMark + '</div>' +
       '<div class="card-name"><span class="nm">' + esc(nm) + '</span><span class="gm">' + gridText + '</span></div>' +
-      '<p class="card-title">' + esc(it.title || '') + '</p>' +
+      titleHtml +
     '</div>' +
   '</article>';
 }
@@ -1661,15 +1765,17 @@ function renderGallery(){
 async function refreshGallery(){
   try {
     var res = await fetchApproved();
-    state.items = res.items;
+    state.publicItems = res.items;
     state.serverMask = !!(res.settings && res.settings.mask_names);
     state.loadError = false;
     $('#loadError').hidden = true;
+    applySource();
     renderGallery();
   } catch(err){
     state.loadError = true;
     $('#loadErrorMsg').textContent = err.message || '작품을 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.';
     $('#loadError').hidden = false;
+    state.publicItems = [];
     state.items = [];
     renderGallery();
     summaryEl.textContent = '불러오지 못했어요';
@@ -1686,6 +1792,12 @@ function findItemById(id){
   for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
   return null;
 }
+function syncItemLikes(id, likes){
+  [state.items, state.publicItems, state.allItems].forEach(function(arr){
+    if (!arr) return;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) arr[i].likes = likes;
+  });
+}
 async function toggleLike(id){
   if (!id || likePending[id]) return;
   var it = findItemById(id);
@@ -1698,6 +1810,7 @@ async function toggleLike(id){
     saveLiked();
     var newLikes = (res && res.likes != null && !isNaN(Number(res.likes))) ? Number(res.likes) : Math.max(0, likesOf(it) + (wasLiked ? -1 : 1));
     it.likes = newLikes;
+    syncItemLikes(id, newLikes);
     renderGallery();
     if (!$('#lightboxOverlay').hidden){
       var cur = state.lbList[state.lbIndex];
@@ -1721,14 +1834,94 @@ async function toggleLike(id){
   }
 }
 
+function clearSearchBox(){
+  state.query = '';
+  var si = $('#searchInput'); if (si) si.value = '';
+  var cb = $('#clearSearch'); if (cb) cb.hidden = true;
+}
+
 function toggleMask(){
-  if (state.serverMask) return;
+  // 잠금 상태(비로그인)에서는 토글을 눌러도 가리기를 해제할 수 없고 PIN 입력 창이 뜹니다.
+  if (isLocked()){ openLockPrompt(); return; }
   state.maskNames = !state.maskNames;
-  savePrefs();
+  if (state.maskNames) clearSearchBox();
+  applySource();
   updateMaskUI();
-  toast(state.maskNames ? '반·이름 가리기를 켰어요 · 반·번호·이름이 가려져요' : '반·이름 가리기를 껐어요 · 반·번호·이름이 그대로 보여요');
+  toast(state.maskNames ? '반·이름 가리기를 켰어요 · 익명 화면으로 돌아왔어요' : '반·이름 가리기를 껐어요 · 반·번호·이름·제목이 그대로 보여요');
   renderGallery();
   if (state.adminUnlocked && !$('#adminMain').hidden) renderAdmin(true);
+}
+
+/* ---------- 선생님 PIN 잠금 해제 (세션 메모리 전용 · 새로고침하면 다시 잠금) ---------- */
+function openLockPrompt(){
+  if (state.adminUnlocked) return;
+  var inp = $('#lockPinInput'), errEl = $('#lockPinError'), btn = $('#lockPinBtn');
+  inp.value = '';
+  errEl.textContent = ''; errEl.style.display = 'none';
+  btn.disabled = false; btn.classList.remove('loading');
+  openOverlay($('#pinLockOverlay'));
+}
+
+async function submitLockPin(){
+  var inp = $('#lockPinInput'), errEl = $('#lockPinError'), btn = $('#lockPinBtn');
+  var pin = inp.value.trim();
+  if (!pin){
+    errEl.textContent = '선생님 PIN을 입력해 주세요.';
+    errEl.style.display = 'block';
+    try { inp.focus(); } catch(e){}
+    return;
+  }
+  btn.disabled = true; btn.classList.add('loading');
+  errEl.style.display = 'none';
+  try {
+    var res = await apiAdminList(pin);      // 서버가 PIN을 확인하고 원본 목록을 내려줌
+    state.allItems = res.items || [];
+    state.teacherPin = pin;
+    state.adminUnlocked = true;
+    state.maskNames = true;                 // 잠금을 열어도 가림 ON부터 시작 — 토글을 끄면 원래 정보 표시
+    state.adminTab = 'approved';
+    state.adminClass = 'all';
+    clearSearchBox();
+    if (!$('#pinLockOverlay').hidden) closeOverlay($('#pinLockOverlay'));
+    applySource();
+    renderGallery();
+    toast('잠금을 열었어요 · 반·이름 가리기를 끄면 원래 정보가 보여요');
+  } catch(err){
+    errEl.textContent = (err.code === 'BAD_PIN') ? '선생님 PIN이 달라요. 다시 확인해 주세요.' : (err.message || 'PIN을 확인하지 못했어요.');
+    errEl.style.display = 'block';
+    try { inp.focus(); inp.select(); } catch(e){}
+  } finally {
+    btn.disabled = false; btn.classList.remove('loading');
+  }
+}
+
+/* 🔓 를 한 번 더 누르면 즉시 다시 잠금 — 메모리 내 원본 데이터를 비우고 익명 화면으로 복귀 */
+function lockSession(){
+  state.adminUnlocked = false;
+  state.teacherPin = '';
+  state.allItems = [];
+  state.maskNames = true;
+  state.adminTab = 'pending';
+  state.adminClass = 'all';
+  clearSearchBox();
+  $('#adminMain').hidden = true;
+  $('#adminGate').hidden = false;
+  $('#adminBody').innerHTML = '';
+  $('#teacherPin').value = '';
+  $('#teacherPinError').textContent = '';
+  $('#teacherPinError').style.display = 'none';
+  if (!$('#confirmOverlay').hidden) resolveConfirm(false);
+  if (!$('#lightboxOverlay').hidden) closeOverlay($('#lightboxOverlay'));
+  if (!$('#adminOverlay').hidden) closeOverlay($('#adminOverlay'));
+  if (!$('#pinLockOverlay').hidden) closeOverlay($('#pinLockOverlay'));
+  applySource();
+  renderGallery();
+  toast('다시 익명 잠금 상태로 돌아왔어요');
+}
+
+function onLockBtn(){
+  if (state.adminUnlocked) lockSession();   // 🔓 → 누르면 바로 잠금
+  else openLockPrompt();                     // 🔒 → 선생님 PIN 입력 창
 }
 
 /* 이미지 로딩 실패 시: Drive 주소를 바꿔 가며 한 번 더 시도 */
@@ -1762,18 +1955,20 @@ function updateLightbox(){
   var img = $('#lbImg');
   img.src = imageSrc(it);
   img.alt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
-  if (it.file_id){ img.dataset.fileId = it.file_id; img.dataset.fb = '0'; }
+  var fid2 = fileIdOf(it);
+  if (fid2){ img.dataset.fileId = fid2; img.dataset.fb = '0'; }
   else { delete img.dataset.fileId; img.dataset.fb = '0'; }
   img.onerror = function(){ window.handleImgError(img); };
   var badge = $('#lbBadge');
   badge.textContent = dispBadge(it, forceReal);
   badge.setAttribute('data-cls', dispCls(it, forceReal));
   $('#lbName').textContent = nm;
-  $('#lbTitle').textContent = it.title ? '“' + it.title + '”' : '';
-  $('#lbTitle').hidden = !it.title;
+  // 잠금(가림) 상태에서는 제목을 DOM에 남기지 않음 — textContent까지 비움
+  $('#lbTitle').textContent = (masked || !it.title) ? '' : '“' + it.title + '”';
+  $('#lbTitle').hidden = masked || !it.title;
   var lbLike = $('#lbLike');
   lbLike.dataset.like = it.id;
-  applyLikeButton(lbLike, it);
+  applyLikeButton(lbLike, it, forceReal);
   $('#lbTime').textContent = formatTime(it.created_at) + ' 올림';
   $('#lbDemo').hidden = !it.is_demo;
   var multi = state.lbList.length > 1;
@@ -2121,10 +2316,14 @@ async function adminLogin(){
     state.serverMask = !!(res.settings && res.settings.mask_names);
     state.teacherPin = pin;
     state.adminUnlocked = true;
+    state.maskNames = true;      // PIN을 넣어도 갤러리는 익명 가림부터 시작 (토글로 해제)
+    clearSearchBox();
     state.adminTab = 'pending';
     state.adminClass = 'all';
+    applySource();
     $('#adminGate').hidden = true;
     $('#adminMain').hidden = false;
+    renderGallery();
     renderAdmin();
   } catch(err){
     errEl.textContent = err.message || '비밀번호가 달라요.';
@@ -2140,7 +2339,8 @@ async function reloadAdminData(){
   state.allItems = ares.items;
   state.serverMask = !!(ares.settings && ares.settings.mask_names);
   var gres = await fetchApproved();
-  state.items = gres.items;
+  state.publicItems = gres.items;
+  applySource();
   renderGallery();
   if (state.adminUnlocked) renderAdmin();
 }
@@ -2267,8 +2467,10 @@ async function performModerate(id, status, btn){
   } catch(err){
     if (btn) btn.disabled = false;
     if (err.code === 'BAD_PIN'){
-      state.adminUnlocked = false; state.teacherPin = '';
+      state.adminUnlocked = false; state.teacherPin = ''; state.allItems = []; state.maskNames = true;
+      applySource(); renderGallery();
       $('#adminMain').hidden = true; $('#adminGate').hidden = false;
+      $('#adminBody').innerHTML = '';
       $('#teacherPin').value = '';
       $('#teacherPinError').textContent = '다시 로그인해 주세요.';
       $('#teacherPinError').style.display = 'block';
@@ -2702,9 +2904,17 @@ function bindEvents(){
     renderGallery();
   });
 
-  // 이름 가리기 토글 (갤러리·선생님 화면 공통)
+  // 이름 가리기 토글 (갤러리·선생님 화면 공통) + 바로 옆 익명 잠금 자물쇠 버튼
   $('#maskToggle').addEventListener('click', toggleMask);
   $('#adminMaskToggle').addEventListener('click', toggleMask);
+  $('#lockBtn').addEventListener('click', onLockBtn);
+  $('#lockPinBtn').addEventListener('click', submitLockPin);
+  $('#lockPinInput').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); submitLockPin(); } });
+  $('#lockPinInput').addEventListener('input', function(){
+    var v = $('#lockPinInput').value.replace(/\D/g, '').slice(0, 8);
+    if (v !== $('#lockPinInput').value) $('#lockPinInput').value = v;
+    $('#lockPinError').style.display = 'none';
+  });
 
   // 검색
   var searchInput = $('#searchInput'), clearBtn = $('#clearSearch');
@@ -2784,6 +2994,7 @@ function bindEvents(){
     else if (which === 'admin') closeOverlay($('#adminOverlay'));
     else if (which === 'lightbox') closeOverlay($('#lightboxOverlay'));
     else if (which === 'qr') closeOverlay($('#qrOverlay'));
+    else if (which === 'pinlock') closeOverlay($('#pinLockOverlay'));
   });
 
   // 바깥 누르면 닫기
@@ -2795,9 +3006,10 @@ function bindEvents(){
       else if (el === $('#adminOverlay')) closeOverlay(el);
       else if (el === $('#lightboxOverlay')) closeOverlay(el);
       else if (el === $('#qrOverlay')) closeOverlay(el);
+      else if (el === $('#pinLockOverlay')) closeOverlay(el);
     });
   }
-  ['#uploadOverlay', '#lightboxOverlay', '#adminOverlay', '#confirmOverlay', '#qrOverlay'].forEach(function(s){ backdrop($(s)); });
+  ['#uploadOverlay', '#lightboxOverlay', '#adminOverlay', '#confirmOverlay', '#qrOverlay', '#pinLockOverlay'].forEach(function(s){ backdrop($(s)); });
 
   // 라이트박스 이동
   $('#lbPrev').addEventListener('click', function(){ stepLightbox(-1); });
