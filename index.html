@@ -283,7 +283,7 @@ h1,h2,h3,p{margin:0}
 .rank-badge.r2{background:linear-gradient(135deg,#E9EBF6,#C9CCDF); color:#464A66; border-color:#D5D7E6}
 .rank-badge.r3{background:linear-gradient(135deg,#FFD9B8,#F0B182); color:#6B3A12; border-color:#F5C49B}
 .card-body{padding:9px 6px 5px}
-.card-badge-row{display:flex; align-items:center; gap:6px; margin-bottom:5px; min-width:0}
+.card-badge-row{display:flex; align-items:center; gap:6px; margin-bottom:5px; min-width:0; flex-wrap:wrap; row-gap:4px}
 .badge{
   display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; letter-spacing:0;
   padding:3px 9px; border-radius:999px; background:var(--gall-soft); color:var(--gall-ink); white-space:nowrap;
@@ -1565,7 +1565,7 @@ function renderSlotCardHTML(cs, sid, opts){
   var nm = masked ? MASK_NAME : String(rep.student_name || '');
   var isNeed = cs.type === 'need';
   var demoTag = photos.some(function(p){ return p.is_demo; }) ? '<span class="demo-chip" title="체험판 예시 작품">예시</span>' : '';
-  var clsBadge = (opts.showClass || isNeed) ? '<span class="badge" data-cls="' + esc(ck) + '">' + esc(classLabel(ck)) + '</span>' : '';
+  var clsBadge = opts.showClass ? '<span class="badge" data-cls="' + esc(ck) + '">' + esc(classLabel(ck)) + '</span>' : '';
   var needTag = isNeed ? '<span class="slot-badge need">확인 필요</span>' : '';
   var label = slotCardLabel(cs, masked, nm);
   var alt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
@@ -1638,10 +1638,10 @@ function renderSlotSummary(cd, needsCount){
   var missText = miss.length === 0 ? '없음' : (miss.length === max ? ('1~' + max + '번 전체') : miss.join(', '));
   var pct = Math.round(done / max * 100);
   el.innerHTML = '<div class="ss-main">' +
-    '<span class="ss-pill">제출 완료 <b>' + done + '</b> / ' + max + '명</span>' +
+    '<span class="ss-pill"><span>제출 완료 <b>' + done + '</b> / ' + max + '명</span></span>' +
     '<span class="ss-dot" aria-hidden="true">·</span>' +
-    '<span class="ss-pill miss">미제출 <b>' + miss.length + '</b>명</span>' +
-    (needsCount ? '<span class="ss-pill need">번호 확인 필요 <b>' + needsCount + '</b>장</span>' : '') +
+    '<span class="ss-pill miss"><span>미제출 <b>' + miss.length + '</b>명</span></span>' +
+    (needsCount ? '<span class="ss-pill need"><span>번호 확인 필요 <b>' + needsCount + '</b>장</span></span>' : '') +
     '<span class="ss-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
     '</div>' +
     '<div class="ss-missing">미제출 번호: <b>' + esc(missText) + '</b></div>';
