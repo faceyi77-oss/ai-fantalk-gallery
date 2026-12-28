@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="AI 팬톡에서 꾸민 팬 캐릭터를 5개 반(3학년·4-1·4-2·5-1·5-2)으로 한눈에 모아 보는 갤러리">
 <title>AI 팬톡 팬 캐릭터 갤러리</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235B5BD6'/%3E%3Cpath d='M32 12l4.6 12.4L49 29l-12.4 4.6L32 46l-4.6-12.4L15 29l12.4-4.6z' fill='%23FFE066'/%3E%3Ccircle cx='46' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
@@ -320,6 +321,114 @@ h1,h2,h3,p{margin:0}
 .gallery.grid-view .like-btn svg{width:14px; height:14px}
 .gallery.grid-view .rank-badge{top:4px; right:4px; height:19px; padding:0 6px; font-size:10px}
 .gallery.grid-view .card-img .like-btn{box-shadow:0 2px 6px -2px rgba(43,41,95,.35)}
+
+/* ===== 1~23번 번호 슬롯 · 카드 캐러셀 ===== */
+.slot-summary{
+  display:flex; align-items:center; justify-content:space-between; gap:6px 14px; flex-wrap:wrap;
+  background:#fff; border:1px solid rgba(232,230,248,.95); border-radius:18px;
+  padding:11px 14px; margin:0 0 12px; box-shadow:var(--shadow-sm);
+}
+.slot-summary[hidden]{display:none!important}
+.ss-main{display:flex; align-items:center; gap:7px; flex-wrap:wrap; flex:1 1 auto; min-width:0}
+.ss-dot{color:var(--ink-3); font-weight:900}
+.ss-pill{
+  display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 12px; border-radius:999px;
+  background:var(--mint-soft); color:var(--mint-700); font-size:13px; font-weight:800; white-space:nowrap;
+}
+.ss-pill b{font-size:15px; font-weight:900}
+.ss-pill.miss{background:#FFF4DE; color:var(--amber-ink)}
+.ss-pill.need{background:var(--indigo-50); color:var(--indigo-700)}
+.ss-bar{flex:1 1 110px; min-width:80px; max-width:220px; height:8px; border-radius:999px; background:#ECEAF8; overflow:hidden}
+.ss-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#6A6AEE,#5551D4)}
+.ss-missing{font-size:12.5px; font-weight:700; color:var(--ink-2); width:100%; line-height:1.45}
+.ss-missing b{color:var(--ink); font-weight:800}
+
+.slot-badge{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  height:26px; padding:0 10px; border-radius:999px; background:var(--ink); color:#fff;
+  font-size:14.5px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap;
+}
+.slot-badge[data-cls="3"]{background:var(--c3)}
+.slot-badge[data-cls="4-1"]{background:var(--c41)}
+.slot-badge[data-cls="4-2"]{background:var(--c42)}
+.slot-badge[data-cls="5-1"]{background:var(--c51)}
+.slot-badge[data-cls="5-2"]{background:var(--c52)}
+.slot-badge.muted{background:#E9E8F4; color:#767A97}
+.slot-badge.need{background:#FFF4DE; color:var(--amber-ink)}
+.slot-badge.over{background:#FFF4DE; color:var(--amber-ink)}
+
+.slot-card .card-img{overflow:hidden}
+.slot-track{display:flex; width:100%; height:100%; transition:transform .28s cubic-bezier(.22,1,.36,1); will-change:transform}
+.slot-track img{flex:0 0 100%; width:100%; height:100%; object-fit:cover; display:block}
+.slot-counter{
+  position:absolute; top:7px; left:7px; z-index:2; pointer-events:none;
+  display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:999px;
+  background:rgba(23,22,52,.72); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em;
+}
+.slot-arrow{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+  width:36px; height:36px; border-radius:50%; border:none; padding:0; display:grid; place-items:center;
+  background:rgba(255,255,255,.94); color:var(--ink);
+  box-shadow:0 3px 10px -2px rgba(43,41,95,.4); cursor:pointer;
+  transition:background .15s ease, transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.slot-arrow:hover{background:#fff}
+.slot-arrow:active{transform:translateY(-50%) scale(.92)}
+.slot-arrow svg{width:18px; height:18px}
+.slot-arrow.prev{left:7px}
+.slot-arrow.next{right:7px}
+.slot-dots{
+  position:absolute; left:8px; bottom:10px; z-index:2;
+  display:inline-flex; align-items:center; padding:2px 3px; border-radius:999px;
+  background:rgba(23,22,52,.42);
+}
+.slot-dot{
+  width:18px; height:18px; padding:0; border:none; background:transparent; cursor:pointer;
+  display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+}
+.slot-dot::before{content:""; display:block; width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.6); transition:width .15s ease, background .15s ease}
+.slot-dot.active::before{width:15px; border-radius:999px; background:#fff}
+.slot-card .card-img .like-btn{right:7px; bottom:7px}
+
+.slot-empty{border:1.5px dashed #D6D3EF; background:rgba(255,255,255,.55); box-shadow:none}
+.slot-empty:hover{border-color:#B9B5E8; background:#fff; box-shadow:var(--shadow-sm)}
+.slot-empty .card-img{background:#F7F6FD; display:grid; place-items:center}
+.slot-empty-ico{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  background:#EEECFA; color:#A3A0D6; font-size:25px; font-weight:800; line-height:1;
+}
+.slot-over .slot-empty-ico{background:#FFF4DE; color:#B57B00}
+.slot-empty .card-name{color:#8B8FA9}
+.slot-empty-hint{margin-top:2px; font-size:11.5px; font-weight:700; color:var(--indigo-700); opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.slot-over .slot-empty-hint{color:#8A5600}
+
+.class-sec-head{grid-column:1/-1; display:flex; align-items:center; gap:8px; margin:4px 2px -4px; flex-wrap:wrap}
+.class-sec-head:first-child{margin-top:0}
+.class-sec-head h2{font-size:16px; font-weight:900; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:7px}
+.cs-dot{width:10px; height:10px; border-radius:50%; background:var(--cc,var(--indigo)); display:inline-block}
+.cs-meta{font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.cs-empty-note{grid-column:1/-1; font-size:12.5px; font-weight:700; color:var(--ink-3); padding:0 2px 2px 17px}
+
+.needs-check{margin-top:24px; padding-top:18px; border-top:1.5px dashed var(--line-2)}
+.needs-check[hidden]{display:none!important}
+.needs-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 2px 10px}
+.needs-head h3{font-size:15.5px; font-weight:900; color:#855200}
+.needs-head p{font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.45}
+
+.gallery.grid-view .slot-card .card-badge-row{display:none}
+.gallery.grid-view .slot-card .card-name .nm{display:none}
+.gallery.grid-view .slot-card .card-name .gm{display:inline}
+.gallery.grid-view .slot-arrow{width:28px; height:28px}
+.gallery.grid-view .slot-arrow svg{width:14px; height:14px}
+.gallery.grid-view .slot-arrow.prev{left:3px}
+.gallery.grid-view .slot-arrow.next{right:3px}
+.gallery.grid-view .slot-counter{top:4px; left:4px; height:17px; padding:0 5px; font-size:9.5px}
+.gallery.grid-view .slot-dots{display:none}
+.gallery.grid-view .slot-empty-hint{display:none}
+.gallery.grid-view .slot-empty-ico{width:30px; height:30px; font-size:19px}
+.gallery.grid-view .slot-track img{object-position:50% 36%}
+.no-input{text-align:center; font-weight:900; font-size:18px; letter-spacing:.04em}
 
 /* 빈 화면 / 오류 */
 .empty{
@@ -749,6 +858,26 @@ h1,h2,h3,p{margin:0}
   .sort-toggle button{font-size:12px; padding:0 6px}
   .gallery.card-view{gap:9px}
 }
+@media (max-width:720px){
+  .slot-summary{padding:9px 11px; border-radius:16px; gap:6px 10px; margin-bottom:10px}
+  .ss-main{gap:5px}
+  .ss-pill{height:28px; padding:0 10px; font-size:12px; gap:3px}
+  .ss-pill b{font-size:13.5px}
+  .ss-dot{display:none}
+  .ss-bar{flex:1 1 60px; min-width:50px; height:6px}
+  .ss-missing{font-size:11.5px}
+  .slot-badge{height:23px; padding:0 8px; font-size:13px}
+  .slot-arrow{width:34px; height:34px}
+  .slot-arrow.prev{left:5px}
+  .slot-arrow.next{right:5px}
+  .slot-counter{top:5px; left:5px; height:20px; font-size:10px; padding:0 7px}
+  .slot-dots{left:5px; bottom:10px}
+  .slot-empty-ico{width:36px; height:36px; font-size:21px}
+  .slot-empty-hint{font-size:10.5px}
+  .class-sec-head h2{font-size:15px}
+  .cs-meta{font-size:11.5px}
+  .needs-head p{font-size:11.5px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important}
 }
@@ -835,7 +964,17 @@ h1,h2,h3,p{margin:0}
     <button type="button" id="retryBtn" class="btn btn-ghost" style="height:40px">다시 불러오기</button>
   </div>
 
+  <div id="slotSummary" class="slot-summary" hidden aria-live="polite"></div>
+
   <section id="gallery" class="gallery card-view" aria-label="팬 캐릭터 작품 목록"></section>
+
+  <section id="needsCheck" class="needs-check" hidden aria-label="번호 확인 필요">
+    <div class="needs-head">
+      <h3>번호 확인 필요</h3>
+      <p id="needsNote">번호가 비어 있거나 1~23번 밖이거나, 같은 번호에 4장 이상 올라온 작품이에요. 기존 자료는 그대로 보여요.</p>
+    </div>
+    <div id="needsGrid" class="gallery card-view"></div>
+  </section>
 
   <div id="emptyState" class="empty" hidden>
     <div class="empty-art" aria-hidden="true">
@@ -889,9 +1028,9 @@ h1,h2,h3,p{margin:0}
 
           <div class="two-col">
             <div class="field" data-field="no">
-              <label class="field-label" for="noSelect">번호</label>
-              <select id="noSelect" class="select"><option value="">선택</option></select>
-              <p class="field-error" id="noError">번호를 골라 주세요.</p>
+              <label class="field-label" for="noInput">출석번호 (1~23)</label>
+              <input id="noInput" class="input no-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1~23" autocomplete="off">
+              <p class="field-error" id="noError">출석번호를 1~23에서 적어 주세요.</p>
             </div>
             <div class="field" data-field="name">
               <label class="field-label" for="nameInput">이름</label>
@@ -1087,7 +1226,7 @@ h1,h2,h3,p{margin:0}
     <div class="sheet-head">
       <div>
         <h2 id="pinLockTitle">선생님 PIN 확인</h2>
-        <p>반·번호·이름과 작품 제목을 보려면 PIN을 넣어 주세요</p>
+        <p>학생 이름과 작품 제목을 보려면 PIN을 넣어 주세요</p>
       </div>
       <button type="button" class="icon-btn" data-close="pinlock" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1095,7 +1234,7 @@ h1,h2,h3,p{margin:0}
     </div>
     <div class="pin-lock-body">
       <div class="pin-lock-art" aria-hidden="true">🔒</div>
-      <p class="pin-lock-note">지금은 <b>익명 보호 중</b>이에요.<br>학생 이름·번호·제목은 선생님 PIN을 넣어야 보여요.</p>
+      <p class="pin-lock-note">지금은 <b>익명 보호 중</b>이에요.<br>학생 이름과 작품 제목은 선생님 PIN을 넣어야 보여요.</p>
       <label class="field-label" for="lockPinInput">선생님 PIN</label>
       <input id="lockPinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" data-autofocus autocomplete="off" aria-describedby="lockPinError">
       <p class="field-error" id="lockPinError" role="alert"></p>
@@ -1147,7 +1286,7 @@ var CONFIG = {
   ],
   MASK_NAMES: true,           // 반·이름 가리기 기본값 (익명 잠금 · 선생님 PIN을 넣기 전에는 항상 가려진 상태)
   MAX_PER_STUDENT: 3,         // 한 사람(같은 반·번호·이름) 최대 업로드 장수
-  NO_MIN: 1, NO_MAX: 35,
+  NO_MIN: 1, NO_MAX: 23,      // 번호 슬롯 1~23번 고정
   MAX_INTRO: 30,
   IMG_MAX_SIDE: 1000,         // 올릴 사진의 가장 긴 변 최대 길이(px)
   IMG_JPEG_QUALITY: 0.82,     // JPEG 품질
@@ -1219,8 +1358,10 @@ var state = {
   allItems: [],
   adminTab: 'pending', // pending | approved | rejected | links
   adminClass: 'all',
-  // 라이트박스
-  lbList: [],
+  // 번호 슬롯 · 라이트박스
+  cardSlots: [],       // 지금 화면에 그려진 슬롯/확인 필요 카드 (data-sid 인덱스)
+  lbList: [],          // 선생님 관리 확대 보기용 목록
+  lbSlides: [],        // 갤러리 슬롯 라이트박스 슬라이드(학생 사진 슬라이드 평탄화)
   lbIndex: 0,
   lbAdmin: false       // 선생님 관리에서 연 크게 보기(항상 원래 반·번호·이름)
 };
@@ -1301,7 +1442,7 @@ function fileIdOf(it){
 }
 /* 가리기 ON일 때 공개 화면에 쓰는 식별 불가능한 표시 (반·번호·이름 모두 숨김) */
 var MASK_BADGE = '비공개';
-var MASK_NAME = '익명';
+var MASK_NAME = '비공개';
 function dispName(it, forceReal){
   if (forceReal || !isMaskOn()) return String((it && it.student_name) || '');
   return MASK_NAME;
@@ -1313,6 +1454,198 @@ function dispBadge(it, forceReal){
 function dispCls(it, forceReal){
   if (forceReal || !isMaskOn()) return classKeyOf(it);
   return 'masked';
+}
+
+/* ---------- 1~23번 번호 슬롯 · 캐러셀 도우미 ---------- */
+function slotNoOf(it){
+  var raw = it ? it.student_no : '';
+  if (raw == null) return '';
+  var s = String(raw).trim();
+  if (!s) return '';
+  if (/^\d+(\.0+)?$/.test(s)) return String(parseInt(s, 10));
+  return s;
+}
+function parseSlotNo(it){
+  var s = slotNoOf(it);
+  if (!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  return (n >= CONFIG.NO_MIN && n <= CONFIG.NO_MAX) ? n : null;
+}
+function slotLikes(photos){
+  var t = 0;
+  (photos || []).forEach(function(p){ t += likesOf(p); });
+  return t;
+}
+function classColorVar(key){
+  var map = { '3': 'var(--c3)', '4-1': 'var(--c41)', '4-2': 'var(--c42)', '5-1': 'var(--c51)', '5-2': 'var(--c52)' };
+  return map[String(key)] || 'var(--gall)';
+}
+function sortSlotPhotos(a, b){
+  var t = String(a && a.created_at || '').localeCompare(String(b && b.created_at || ''));
+  if (t) return t;
+  return String(a && a.id || '').localeCompare(String(b && b.id || ''));
+}
+function slotNoLabel(slotNo){
+  return (slotNo != null && slotNo !== '') ? (parseInt(slotNo, 10) + '번') : '번호 미확인';
+}
+/* 한 반의 승인 작품을 1~23번 슬롯으로 묶습니다.
+   4장 이상이거나 번호가 1~23 밖/빈칸/숫자 아님은 needs(번호 확인 필요)로 손실 없이 분리해요. */
+function buildClassSlots(classKey, items){
+  var byNo = {}, needs = [], others = [];
+  (items || []).forEach(function(it){
+    if (classKeyOf(it) !== String(classKey)) return;
+    var n = parseSlotNo(it);
+    if (n != null) (byNo[n] = byNo[n] || []).push(it);
+    else others.push(it);
+  });
+  var slots = [];
+  for (var n = CONFIG.NO_MIN; n <= CONFIG.NO_MAX; n++){
+    var ph = (byNo[n] || []).slice().sort(sortSlotPhotos);
+    if (ph.length > CONFIG.MAX_PER_STUDENT){
+      slots.push({ classKey: String(classKey), slotNo: n, photos: [], over: true });
+      needs.push({ classKey: String(classKey), slotNo: n, rawNo: String(n), photos: ph, kind: 'too_many' });
+    } else {
+      slots.push({ classKey: String(classKey), slotNo: n, photos: ph, over: false });
+    }
+  }
+  var groups = {}, order = [];
+  others.forEach(function(it){
+    var s = slotNoOf(it);
+    var key = /^\d+$/.test(s) ? ('no:' + s) : ('id:' + it.id);
+    if (!groups[key]) { groups[key] = []; order.push(key); }
+    groups[key].push(it);
+  });
+  order.forEach(function(k){
+    var ph = groups[k].slice().sort(sortSlotPhotos);
+    var s = slotNoOf(ph[0]);
+    var n = /^\d+$/.test(s) ? parseInt(s, 10) : null;
+    needs.push({
+      classKey: String(classKey), slotNo: n, rawNo: s,
+      photos: ph, kind: n == null ? (s ? 'nonnumeric' : 'blank') : 'out_of_range'
+    });
+  });
+  var filled = 0;
+  slots.forEach(function(s){ if (s.photos.length) filled++; });
+  return { slots: slots, needs: needs, filled: filled };
+}
+function slotTextMatches(cs, q, masked){
+  if (!q) return true;
+  if (masked) return false;
+  if (/^\d+$/.test(q) && cs.slotNo != null && String(cs.slotNo) === String(parseInt(q, 10))) return true;
+  return (cs.photos || []).some(function(it){
+    return String(it.title || '').toLowerCase().indexOf(q) !== -1 ||
+      String(it.student_name || '').toLowerCase().indexOf(q) !== -1 ||
+      String(it.student_no == null ? '' : it.student_no).indexOf(q) === 0;
+  });
+}
+function slotLikeButtonHTML(cs){
+  var rep = cs.photos[0];
+  var liked = !!state.likedIds[rep.id];
+  var total = slotLikes(cs.photos);
+  var masked = isMaskOn();
+  var nm = masked ? MASK_NAME : String(rep.student_name || '');
+  var sNo = slotNoLabel(cs.slotNo);
+  return '<button type="button" class="like-btn' + (liked ? ' liked' : '') + '" data-like="' + esc(rep.id) + '" aria-pressed="' + liked + '" aria-label="' + esc(sNo + ' ' + nm) + ' 작품에 좋아요 ' + (liked ? '취소' : '누르기') + ' (' + total + '개)">' +
+    HEART_SVG + '<span class="like-count">' + total + '</span></button>';
+}
+function slotCardLabel(cs, masked, nm){
+  var sNo = slotNoLabel(cs.slotNo);
+  if (masked) return sNo + ' · ' + MASK_NAME + ' 작품 크게 보기';
+  return (state.classKey === 'all' ? classLabel(cs.classKey) + ' ' : '') + sNo + ' ' + nm + ' 작품 크게 보기';
+}
+function renderSlotCardHTML(cs, sid, opts){
+  opts = opts || {};
+  var masked = isMaskOn();
+  var ck = String(cs.classKey || '');
+  var photos = cs.photos || [];
+  var rep = photos[0];
+  var total = photos.length;
+  var multi = total > 1;
+  var sNo = slotNoLabel(cs.slotNo);
+  var nm = masked ? MASK_NAME : String(rep.student_name || '');
+  var isNeed = cs.type === 'need';
+  var demoTag = photos.some(function(p){ return p.is_demo; }) ? '<span class="demo-chip" title="체험판 예시 작품">예시</span>' : '';
+  var clsBadge = (opts.showClass || isNeed) ? '<span class="badge" data-cls="' + esc(ck) + '">' + esc(classLabel(ck)) + '</span>' : '';
+  var needTag = isNeed ? '<span class="slot-badge need">확인 필요</span>' : '';
+  var label = slotCardLabel(cs, masked, nm);
+  var alt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
+  // 잠금(가림) 상태에서는 제목을 아예 그리지 않아요 — DOM에 텍스트·빈 줄 모두 남기지 않음
+  var titleHtml = masked ? '' : '<p class="card-title">' + esc(rep.title || '') + '</p>';
+  var tracks = photos.map(function(p){
+    var fidId = fileIdOf(p);
+    var fid = fidId ? ' data-file-id="' + esc(fidId) + '"' : '';
+    return '<img src="' + imageSrc(p) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"' + fid + ' onerror="window.handleImgError(this)">';
+  }).join('');
+  var controls = '';
+  if (multi){
+    controls =
+      '<span class="slot-counter" aria-hidden="true">1 / ' + total + '</span>' +
+      '<button type="button" class="slot-arrow prev" data-dir="-1" aria-label="이전 사진 (1 / ' + total + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>' +
+      '<button type="button" class="slot-arrow next" data-dir="1" aria-label="다음 사진 (1 / ' + total + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>' +
+      '<span class="slot-dots" role="group" aria-label="사진 위치">' + photos.map(function(p, i){
+        return '<button type="button" class="slot-dot' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '" aria-label="' + (i + 1) + '번째 사진' + (i === 0 ? ' (보는 중)' : '') + '"></button>';
+      }).join('') + '</span>';
+  }
+  var rankHtml = opts.rank ? '<span class="rank-badge r' + opts.rank + '" title="좋아요 ' + opts.rank + '위">' + opts.rank + '위</span>' : '';
+  return '<article class="card slot-card' + (isNeed ? ' slot-need' : '') + '" role="button" tabindex="0" data-sid="' + sid + '" data-cls="' + esc(masked ? 'masked' : ck) + '" data-photo-total="' + total + '" data-photo-idx="0" aria-label="' + esc(label) + '">' +
+    '<div class="card-img">' +
+      '<div class="slot-track">' + tracks + '</div>' +
+      controls + rankHtml + slotLikeButtonHTML(cs) +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="card-badge-row"><span class="slot-badge' + (isNeed ? ' need' : '') + '"' + (isNeed ? '' : ' data-cls="' + esc(ck) + '"') + '>' + esc(sNo) + '</span>' + clsBadge + needTag + demoTag + '</div>' +
+      '<div class="card-name"><span class="nm">' + esc(nm) + '</span><span class="gm">' + esc(sNo) + '</span></div>' +
+      titleHtml +
+    '</div>' +
+  '</article>';
+}
+function renderEmptySlotHTML(classKey, slotNo, over){
+  if (over){
+    return '<article class="card slot-card slot-empty slot-over" role="button" tabindex="0" data-over-slot="' + slotNo + '" data-cls="masked" aria-label="' + esc(slotNo + '번 · 확인 필요 · 아래 번호 확인 필요 참고') + '">' +
+      '<div class="card-img"><span class="slot-empty-ico" aria-hidden="true">!</span></div>' +
+      '<div class="card-body"><div class="card-badge-row"><span class="slot-badge over">' + slotNo + '번</span></div>' +
+      '<div class="card-name"><span class="nm">확인 필요</span><span class="gm">' + slotNo + '번</span></div>' +
+      '<p class="slot-empty-hint">아래 번호 확인 필요 참고</p></div></article>';
+  }
+  return '<article class="card slot-card slot-empty" role="button" tabindex="0" data-empty-class="' + esc(classKey) + '" data-empty-no="' + slotNo + '" data-cls="masked" aria-label="' + esc(slotNo + '번 · 아직 미제출 · 눌러서 작품 올리기') + '">' +
+    '<div class="card-img"><span class="slot-empty-ico" aria-hidden="true">+</span></div>' +
+    '<div class="card-body"><div class="card-badge-row"><span class="slot-badge muted">' + slotNo + '번</span></div>' +
+    '<div class="card-name"><span class="nm">아직 미제출</span><span class="gm">' + slotNo + '번</span></div>' +
+    '<p class="slot-empty-hint">눌러서 올리기</p></div></article>';
+}
+function computeSlotRanks(cards){
+  var vals = [];
+  cards.forEach(function(cs){
+    if (cs.type === 'slot' && cs.slotLikes > 0 && vals.indexOf(cs.slotLikes) === -1) vals.push(cs.slotLikes);
+  });
+  vals.sort(function(a, b){ return b - a; });
+  var map = {};
+  cards.forEach(function(cs, i){
+    if (cs.type !== 'slot' || cs.slotLikes <= 0) return;
+    var r = vals.indexOf(cs.slotLikes) + 1;
+    if (r <= 3) map[i] = r;
+  });
+  return map;
+}
+function renderSlotSummary(cd, needsCount){
+  var el = $('#slotSummary');
+  if (!el) return;
+  if (state.classKey === 'all' || !cd){ el.hidden = true; el.innerHTML = ''; return; }
+  var max = CONFIG.NO_MAX;
+  var done = cd.filled;
+  var miss = [];
+  cd.slots.forEach(function(s){ if (!s.over && !s.photos.length) miss.push(s.slotNo); });
+  var missText = miss.length === 0 ? '없음' : (miss.length === max ? ('1~' + max + '번 전체') : miss.join(', '));
+  var pct = Math.round(done / max * 100);
+  el.innerHTML = '<div class="ss-main">' +
+    '<span class="ss-pill">제출 완료 <b>' + done + '</b> / ' + max + '명</span>' +
+    '<span class="ss-dot" aria-hidden="true">·</span>' +
+    '<span class="ss-pill miss">미제출 <b>' + miss.length + '</b>명</span>' +
+    (needsCount ? '<span class="ss-pill need">번호 확인 필요 <b>' + needsCount + '</b>장</span>' : '') +
+    '<span class="ss-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+    '</div>' +
+    '<div class="ss-missing">미제출 번호: <b>' + esc(missText) + '</b></div>';
+  el.hidden = false;
 }
 function limitMessage(){
   return '이미 ' + CONFIG.MAX_PER_STUDENT + '장을 올렸어요. 한 사람은 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 올릴 수 있어요. (선생님이 반려한 작품이 있으면 다시 올릴 수 있어요)';
@@ -1723,31 +2056,137 @@ function renderGallery(){
   updateSortUI();
   updateMaskUI();
 
-  var list = visibleItems();
-  state.visible = list;
-  var ranks = state.sort === 'likes' ? computeRanks(list) : {};
-  galleryEl.className = 'gallery ' + (state.view === 'grid' ? 'grid-view' : 'card-view');
-  galleryEl.innerHTML = list.map(function(it, i){ return cardHTML(it, i, ranks[it.id] || 0); }).join('');
+  var masked = isMaskOn();
+  var q = state.query.trim().toLowerCase();
+  var layout = [];       // {kind:'head'|'note'|'card'|'empty'|'over', ...}
+  var cards = [];        // state.cardSlots (본 카드 + 번호 확인 필요 카드)
+  var needsCards = [];   // {sid, cs}
+  var summaryModel = null;
+  var totalPhotos = 0;
 
+  function pushCard(cs){
+    var idx = cards.length;
+    cs.slotLikes = slotLikes(cs.photos);
+    cards.push(cs);
+    totalPhotos += cs.photos.length;
+    return idx;
+  }
+
+  if (state.classKey !== 'all'){
+    var cd = buildClassSlots(state.classKey, state.items);
+    summaryModel = cd;
+    if (!q){
+      cd.slots.forEach(function(s){
+        if (s.over) layout.push({ kind: 'over', slotNo: s.slotNo });
+        else if (s.photos.length){
+          var sid = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
+          layout.push({ kind: 'card', sid: sid });
+        } else layout.push({ kind: 'empty', slotNo: s.slotNo });
+      });
+    } else {
+      cd.slots.forEach(function(s){
+        if (s.photos.length && slotTextMatches(s, q, masked)){
+          var sid2 = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
+          layout.push({ kind: 'card', sid: sid2 });
+        }
+      });
+    }
+    cd.needs.forEach(function(n){
+      if (!slotTextMatches(n, q, masked)) return;
+      var ncs = { type: 'need', classKey: state.classKey, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos };
+      var nsid = pushCard(ncs);
+      needsCards.push({ sid: nsid, cs: ncs });
+    });
+  } else {
+    CONFIG.CLASSES.forEach(function(c){
+      var cd3 = buildClassSlots(c.key, state.items);
+      var filledSlots = cd3.slots.filter(function(s){ return s.photos.length > 0 && slotTextMatches(s, q, masked); });
+      var qNeeds = cd3.needs.filter(function(n){ return slotTextMatches(n, q, masked); });
+      if (!filledSlots.length && !qNeeds.length) return;
+      var missCount = cd3.slots.filter(function(s){ return !s.over && !s.photos.length; }).length;
+      layout.push({ kind: 'head', classKey: c.key, label: c.label, filled: cd3.filled, miss: missCount, q: q });
+      filledSlots.forEach(function(s){
+        var sid3 = pushCard({ type: 'slot', classKey: c.key, slotNo: s.slotNo, photos: s.photos });
+        layout.push({ kind: 'card', sid: sid3, showClass: true });
+      });
+      qNeeds.forEach(function(n){
+        var ncs2 = { type: 'need', classKey: c.key, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos };
+        var nsid2 = pushCard(ncs2);
+        needsCards.push({ sid: nsid2, cs: ncs2 });
+      });
+    });
+  }
+
+  state.cardSlots = cards;
+  var ranks = state.sort === 'likes' ? computeSlotRanks(cards) : {};
+
+  var html = layout.map(function(L){
+    if (L.kind === 'head'){
+      return '<div class="class-sec-head" style="--cc:' + classColorVar(L.classKey) + '">' +
+        '<h2><span class="cs-dot"></span>' + esc(L.label) + '</h2>' +
+        '<span class="cs-meta">제출 ' + L.filled + ' / ' + CONFIG.NO_MAX + '명' + (L.q ? '' : (' · 미제출 ' + L.miss + '명')) + '</span></div>';
+    }
+    if (L.kind === 'note') return '<div class="cs-empty-note">' + esc(L.text) + '</div>';
+    if (L.kind === 'empty') return renderEmptySlotHTML(state.classKey, L.slotNo, false);
+    if (L.kind === 'over') return renderEmptySlotHTML(state.classKey, L.slotNo, true);
+    if (L.kind === 'card') return renderSlotCardHTML(cards[L.sid], L.sid, { rank: ranks[L.sid] || 0, showClass: !!L.showClass });
+    return '';
+  }).join('');
+
+  galleryEl.className = 'gallery ' + (state.view === 'grid' ? 'grid-view' : 'card-view');
+  galleryEl.innerHTML = html;
+
+  var mainCardCount = layout.filter(function(L){ return L.kind === 'card'; }).length;
+
+  // 번호 확인 필요 섹션 (슬롯 아래)
+  var needsEl = $('#needsCheck'), needsGrid = $('#needsGrid');
+  if (needsEl && needsGrid){
+    if (needsCards.length){
+      needsEl.hidden = false;
+      needsGrid.className = 'gallery ' + (state.view === 'grid' ? 'grid-view' : 'card-view');
+      needsGrid.innerHTML = needsCards.map(function(N){
+        return renderSlotCardHTML(N.cs, N.sid, { rank: ranks[N.sid] || 0, showClass: state.classKey === 'all' });
+      }).join('');
+    } else {
+      needsGrid.innerHTML = '';
+      needsEl.hidden = true;
+    }
+  }
+
+  // 반 탭 상단 제출 현황 요약 칩
+  var needsPhotoCount = 0;
+  if (summaryModel) summaryModel.needs.forEach(function(n){ needsPhotoCount += n.photos.length; });
+  renderSlotSummary(summaryModel, needsPhotoCount);
+
+  // 결과 요약 문구
   var parts = [classLabel(state.classKey)];
   if (state.query.trim()) parts.push('‘' + state.query.trim() + '’ 검색');
   if (state.sort === 'likes') parts.push('좋아요순');
-  summaryEl.textContent = parts.join(' · ') + ' · ' + list.length + '개의 작품';
+  var piece = '작품 ' + totalPhotos + '개';
+  if (state.classKey !== 'all' && summaryModel){
+    piece = '제출 ' + summaryModel.filled + ' / ' + CONFIG.NO_MAX + '명 · ' + piece;
+  } else if (state.classKey === 'all'){
+    var slotCount = cards.filter(function(c){ return c.type === 'slot'; }).length;
+    piece = '제출 ' + slotCount + '명 · ' + piece;
+  }
+  summaryEl.textContent = parts.join(' · ') + ' · ' + piece;
 
-  if (list.length === 0){
+  state.visible = cards.reduce(function(acc, cs){ return acc.concat(cs.photos); }, []);
+
+  // 빈 화면
+  var showEmpty = false;
+  if (state.classKey === 'all'){
+    if (state.items.length === 0) showEmpty = true;
+    else if (state.query.trim() && mainCardCount === 0 && needsCards.length === 0) showEmpty = true;
+  } else if (state.query.trim() && mainCardCount === 0 && needsCards.length === 0){
+    showEmpty = true;
+  }
+  if (showEmpty){
     galleryEl.hidden = true;
     emptyEl.hidden = false;
-    var totalForFilter = state.items.filter(function(it){
-      return (state.classKey === 'all' || classKeyOf(it) === state.classKey);
-    }).length;
     if (state.items.length === 0){
       $('#emptyTitle').textContent = '아직 공개된 작품이 없어요';
       $('#emptyText').textContent = '첫 번째 팬 캐릭터를 올려 보세요!';
-      $('#emptyBtn').textContent = '작품 올리기';
-      $('#emptyBtn').dataset.action = 'upload';
-    } else if (totalForFilter === 0 && !state.query.trim()){
-      $('#emptyTitle').textContent = classLabel(state.classKey) + '에는 아직 작품이 없어요';
-      $('#emptyText').textContent = '다른 반을 눌러 보거나, 첫 작품을 올려 보세요.';
       $('#emptyBtn').textContent = '작품 올리기';
       $('#emptyBtn').dataset.action = 'upload';
     } else {
@@ -1812,13 +2251,7 @@ async function toggleLike(id){
     it.likes = newLikes;
     syncItemLikes(id, newLikes);
     renderGallery();
-    if (!$('#lightboxOverlay').hidden){
-      var cur = state.lbList[state.lbIndex];
-      var ni = -1;
-      for (var i = 0; i < state.visible.length; i++) if (state.visible[i].id === cur.id) { ni = i; break; }
-      if (ni >= 0){ state.lbList = state.visible; state.lbIndex = ni; }
-      updateLightbox();
-    }
+    if (!$('#lightboxOverlay').hidden) updateLightbox();
     if (!wasLiked){
       $$('#gallery .like-btn').forEach(function(b){
         if (b.dataset.like === id){
@@ -1939,19 +2372,48 @@ window.handleImgError = function(img){
 /* =========================================================
    라이트박스
    ========================================================= */
-function openLightbox(list, index, isAdmin){
-  state.lbList = list;
-  state.lbIndex = index;
-  state.lbAdmin = !!isAdmin;
+function openSlotLightbox(sid, photoIdx){
+  var cs0 = state.cardSlots[sid];
+  if (!cs0 || !cs0.photos.length) return;
+  var slides = [];
+  state.cardSlots.forEach(function(cs){
+    if (!cs.photos || !cs.photos.length) return;
+    var ids = cs.photos.map(function(p){ return p.id; });
+    cs.photos.forEach(function(it, i){
+      slides.push({
+        itemId: it.id, repId: ids[0], photoIds: ids, photoIdx: i, photoTotal: cs.photos.length,
+        classKey: cs.classKey, slotNo: cs.slotNo, type: cs.type
+      });
+    });
+  });
+  var repId = cs0.photos[0].id;
+  var target = 0;
+  for (var i = 0; i < slides.length; i++){
+    if (slides[i].repId === repId && slides[i].photoIdx === photoIdx){ target = i; break; }
+  }
+  state.lbSlides = slides;
+  state.lbIndex = target;
+  state.lbAdmin = false;
   updateLightbox();
   openOverlay($('#lightboxOverlay'));
 }
+function openLightbox(list, index, isAdmin){
+  state.lbAdmin = !!isAdmin;
+  state.lbList = list || [];
+  state.lbIndex = index || 0;
+  updateLightbox();
+  openOverlay($('#lightboxOverlay'));
+}
+function lbTotal(){ return state.lbAdmin ? (state.lbList || []).length : (state.lbSlides || []).length; }
 function updateLightbox(){
-  var it = state.lbList[state.lbIndex];
+  var total = lbTotal();
+  if (!total) return;
+  var it, forceReal = !!state.lbAdmin, slide = null;
+  if (state.lbAdmin) it = state.lbList[state.lbIndex];
+  else { slide = state.lbSlides[state.lbIndex]; it = findItemById(slide.itemId); }
   if (!it) return;
-  var forceReal = !!state.lbAdmin;
   var masked = isMaskOn() && !forceReal;
-  var ck = classKeyOf(it), nm = dispName(it, forceReal);
+  var nm = forceReal ? dispName(it, true) : (masked ? MASK_NAME : String(it.student_name || ''));
   var img = $('#lbImg');
   img.src = imageSrc(it);
   img.alt = masked ? '익명의 팬 캐릭터' : (nm + '의 팬 캐릭터');
@@ -1960,27 +2422,136 @@ function updateLightbox(){
   else { delete img.dataset.fileId; img.dataset.fb = '0'; }
   img.onerror = function(){ window.handleImgError(img); };
   var badge = $('#lbBadge');
-  badge.textContent = dispBadge(it, forceReal);
-  badge.setAttribute('data-cls', dispCls(it, forceReal));
+  if (forceReal){
+    badge.textContent = dispBadge(it, true);
+    badge.setAttribute('data-cls', dispCls(it, true));
+  } else {
+    var sNo = slotNoLabel(slide.slotNo);
+    badge.textContent = (state.classKey === 'all' ? classLabel(slide.classKey) + ' ' : '') + sNo + (slide.type === 'need' ? ' · 확인 필요' : '');
+    badge.setAttribute('data-cls', masked ? (state.classKey === 'all' ? 'masked' : slide.classKey) : slide.classKey);
+  }
   $('#lbName').textContent = nm;
   // 잠금(가림) 상태에서는 제목을 DOM에 남기지 않음 — textContent까지 비움
   $('#lbTitle').textContent = (masked || !it.title) ? '' : '“' + it.title + '”';
   $('#lbTitle').hidden = masked || !it.title;
   var lbLike = $('#lbLike');
-  lbLike.dataset.like = it.id;
-  applyLikeButton(lbLike, it, forceReal);
+  if (forceReal){
+    lbLike.dataset.like = it.id;
+    applyLikeButton(lbLike, it, true);
+  } else {
+    var combined = 0;
+    (slide.photoIds || []).forEach(function(pid){ combined += likesOf(findItemById(pid)); });
+    var liked = !!state.likedIds[slide.repId];
+    lbLike.dataset.like = slide.repId;
+    lbLike.classList.toggle('liked', liked);
+    lbLike.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var cnt = lbLike.querySelector('.like-count');
+    if (cnt) cnt.textContent = combined;
+    lbLike.setAttribute('aria-label', slotNoLabel(slide.slotNo) + ' ' + nm + ' 작품에 좋아요 ' + (liked ? '취소' : '누르기') + ' (' + combined + '개)');
+  }
   $('#lbTime').textContent = formatTime(it.created_at) + ' 올림';
   $('#lbDemo').hidden = !it.is_demo;
-  var multi = state.lbList.length > 1;
+  var multi = total > 1;
   $('#lbPrev').hidden = !multi;
   $('#lbNext').hidden = !multi;
-  $('#lbCounter').textContent = multi ? (state.lbIndex + 1) + ' / ' + state.lbList.length : '';
+  if (!forceReal && slide.photoTotal > 1){
+    $('#lbCounter').textContent = '사진 ' + (slide.photoIdx + 1) + ' / ' + slide.photoTotal;
+  } else {
+    $('#lbCounter').textContent = multi ? (state.lbIndex + 1) + ' / ' + total : '';
+  }
 }
 function stepLightbox(dir){
-  var n = state.lbList.length;
+  var n = lbTotal();
   if (n < 2) return;
   state.lbIndex = (state.lbIndex + dir + n) % n;
   updateLightbox();
+}
+
+/* =========================================================
+   슬롯 카드 캐러셀 조작 · 클릭 연결
+   ========================================================= */
+function cardSlotByEl(cardEl){
+  if (!cardEl || cardEl.dataset.sid == null) return null;
+  return state.cardSlots[Number(cardEl.dataset.sid)] || null;
+}
+function setCardSlide(cardEl, idx){
+  var cs = cardSlotByEl(cardEl); if (!cs) return;
+  var total = cs.photos.length; if (!total) return;
+  idx = ((idx % total) + total) % total;
+  cardEl.dataset.photoIdx = String(idx);
+  var track = cardEl.querySelector('.slot-track');
+  if (track){
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    var im = track.querySelectorAll('img')[idx];
+    if (im && im.loading === 'lazy') im.loading = 'eager';
+  }
+  var counter = cardEl.querySelector('.slot-counter');
+  if (counter) counter.textContent = (idx + 1) + ' / ' + total;
+  $$('.slot-dot', cardEl).forEach(function(d, i){
+    d.classList.toggle('active', i === idx);
+    d.setAttribute('aria-label', (i + 1) + '번째 사진' + (i === idx ? ' (보는 중)' : ''));
+  });
+  var prev = cardEl.querySelector('.slot-arrow.prev'), next = cardEl.querySelector('.slot-arrow.next');
+  if (prev) prev.setAttribute('aria-label', '이전 사진 (' + (idx + 1) + ' / ' + total + ')');
+  if (next) next.setAttribute('aria-label', '다음 사진 (' + (idx + 1) + ' / ' + total + ')');
+}
+function stepCard(cardEl, dir){
+  if (!cardEl) return;
+  var cs = cardSlotByEl(cardEl); if (!cs || cs.photos.length < 2) return;
+  setCardSlide(cardEl, (Number(cardEl.dataset.photoIdx) || 0) + dir);
+}
+function bindCardArea(el){
+  if (!el) return;
+  el.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if (likeBtn){ toggleLike(likeBtn.dataset.like); return; }
+    var arrow = e.target.closest('.slot-arrow');
+    if (arrow){ stepCard(arrow.closest('.card'), Number(arrow.dataset.dir)); return; }
+    var dot = e.target.closest('.slot-dot');
+    if (dot){ setCardSlide(dot.closest('.card'), Number(dot.dataset.idx)); return; }
+    var empty = e.target.closest('.slot-empty');
+    if (empty){
+      if (empty.dataset.overSlot != null){
+        var nc = $('#needsCheck');
+        if (nc && !nc.hidden) try { nc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(err){}
+        return;
+      }
+      var ck = empty.dataset.emptyClass, no = Number(empty.dataset.emptyNo);
+      if (ck && no) openUpload({ classKey: ck, studentNo: no });
+      return;
+    }
+    var card = e.target.closest('.slot-card');
+    if (!card || card.dataset.sid == null) return;
+    openSlotLightbox(Number(card.dataset.sid), Number(card.dataset.photoIdx) || 0);
+  });
+  el.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('.like-btn') || e.target.closest('.slot-arrow') || e.target.closest('.slot-dot')) return;
+    var card = e.target.closest('.card');
+    if (!card) return;
+    e.preventDefault();
+    card.click();
+  });
+}
+var swipeStart = null;
+function bindSwipe(el){
+  if (!el) return;
+  el.addEventListener('touchstart', function(e){
+    swipeStart = null;
+    if (e.touches.length !== 1) return;
+    var card = e.target.closest('.slot-card');
+    if (!card || card.classList.contains('slot-empty')) return;
+    var cs = cardSlotByEl(card);
+    if (!cs || cs.photos.length < 2) return;
+    swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, card: card };
+  }, { passive: true });
+  el.addEventListener('touchend', function(e){
+    if (!swipeStart) return;
+    var st = swipeStart; swipeStart = null;
+    var t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+    var dx = t.clientX - st.x, dy = t.clientY - st.y;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) stepCard(st.card, dx < 0 ? 1 : -1);
+  }, { passive: true });
 }
 
 /* =========================================================
@@ -2019,7 +2590,7 @@ function updateLimitNote(v){
   note.classList.remove('ok', 'full');
   if (v === 'loading'){ txt.textContent = '지금까지 올린 장수를 확인하고 있어요…'; return; }
   if (v === 'error'){ txt.textContent = '1인당 최대 ' + max + '장까지 올릴 수 있어요 · 지금까지 올린 장수는 잠시 뒤에 다시 확인돼요'; return; }
-  if (v == null){ txt.textContent = '1인당 최대 ' + max + '장까지 올릴 수 있어요 · 반·번호·이름을 고르면 현재 장수를 알려 드려요'; return; }
+  if (v == null){ txt.textContent = '1인당 최대 ' + max + '장까지 올릴 수 있어요 · 반·출석번호·이름을 적으면 현재 장수를 알려 드려요'; return; }
   if (v >= max){
     note.classList.add('full');
     txt.textContent = '1인당 최대 ' + max + '장까지 · 현재 ' + v + '/' + max + '장 (더 올릴 수 없어요)';
@@ -2028,10 +2599,17 @@ function updateLimitNote(v){
     txt.textContent = '1인당 최대 ' + max + '장까지 올릴 수 있어요 · 현재 ' + v + '/' + max + '장 · ' + (max - v) + '장 더 올릴 수 있어요';
   }
 }
+function parseNoInput(){
+  var v = String($('#noInput').value || '').trim();
+  if (!/^\d+$/.test(v)) return null;
+  var n = parseInt(v, 10);
+  if (!(n >= CONFIG.NO_MIN && n <= CONFIG.NO_MAX)) return null;
+  return n;
+}
 function scheduleLimitCheck(){
   clearTimeout(limitTimer);
   var ck = uploadState.classKey;
-  var no = Number($('#noSelect').value) || null;
+  var no = parseNoInput();
   var name = $('#nameInput').value.trim();
   if (!ck || !no || !name){
     uploadState.count = null; uploadState.countFor = ''; limitSeq++;
@@ -2064,9 +2642,9 @@ function setUploadBusy(busy){
   btn.querySelector('span').textContent = busy ? '올리는 중…' : SUBMIT_LABEL;
 }
 
-function resetUploadForm(presetClass, keepStudent){
+function resetUploadForm(presetClass, keepStudent, presetNo){
   var form = $('#uploadForm');
-  var keep = keepStudent ? { pin: $('#pinInput').value, no: $('#noSelect').value, name: $('#nameInput').value } : null;
+  var keep = keepStudent ? { pin: $('#pinInput').value, no: $('#noInput').value, name: $('#nameInput').value } : null;
   form.reset();
   uploadState.image = null;
   uploadState.uploaded = false;
@@ -2081,10 +2659,9 @@ function resetUploadForm(presetClass, keepStudent){
   $('#fileInput').value = '';
   $('#introCount').textContent = '0/' + CONFIG.MAX_INTRO;
   $('#introCount').classList.remove('near');
-  $('#noSelect').value = '';
+  $('#noInput').value = keep ? keep.no : (presetNo != null && presetNo !== '' ? String(presetNo) : '');
   if (keep){
     $('#pinInput').value = keep.pin;
-    $('#noSelect').value = keep.no;
     $('#nameInput').value = keep.name;
   }
   setUploadClass(typeof presetClass === 'string' ? presetClass : null);
@@ -2097,10 +2674,14 @@ function resetUploadForm(presetClass, keepStudent){
   scheduleLimitCheck();
 }
 
-function openUpload(){
-  var preset = state.classKey !== 'all' ? state.classKey : null;
-  resetUploadForm(preset, false);
+function openUpload(opts){
+  opts = opts || {};
+  var ck = (opts.classKey && findClass(opts.classKey)) ? String(opts.classKey)
+    : (state.classKey !== 'all' ? state.classKey : null);
+  var no = (opts.studentNo != null && opts.studentNo !== '') ? String(opts.studentNo) : '';
+  resetUploadForm(ck, false, no);
   openOverlay($('#uploadOverlay'));
+  if (no) setTimeout(function(){ try { $('#nameInput').focus({ preventScroll: true }); } catch(e){} }, 90);
 }
 
 function showUploadSuccess(count, limit){
@@ -2221,7 +2802,7 @@ async function submitUpload(e){
 
   var pin = $('#pinInput').value.trim();
   var ck = uploadState.classKey;
-  var no = Number($('#noSelect').value) || null;
+  var no = parseNoInput();
   var name = $('#nameInput').value.trim().replace(/\s+/g, ' ');
   var intro = $('#introInput').value.trim();
   var errors = [];
@@ -2229,7 +2810,7 @@ async function submitUpload(e){
   if (!pin) errors.push(['pin', '입장 코드를 적어 주세요.']);
   else if (pin.length < 4) errors.push(['pin', '입장 코드를 다시 확인해 주세요.']);
   if (!ck) errors.push(['class', '반을 골라 주세요.']);
-  if (!no) errors.push(['no', '번호를 골라 주세요.']);
+  if (!no) errors.push(['no', '출석번호를 1~23에서 적어 주세요.']);
   if (!name) errors.push(['name', '이름을 적어 주세요.']);
   else if (name.length > 10) errors.push(['name', '이름은 10글자까지 적을 수 있어요.']);
   if (intro.length > CONFIG.MAX_INTRO) errors.push(['intro', '한 줄 소개는 ' + CONFIG.MAX_INTRO + '글자까지 쓸 수 있어요.']);
@@ -2880,11 +3461,6 @@ function syncUrl(){
   } catch(e){}
 }
 
-function buildSelectOptions(){
-  var no = $('#noSelect');
-  for (var n = CONFIG.NO_MIN; n <= CONFIG.NO_MAX; n++) no.add(new Option(n + '번', String(n)));
-}
-
 function bindEvents(){
   // 반 탭 (전체 + 3학년 / 4-1 / 4-2 / 5-1 / 5-2)
   $('#gradeTabs').addEventListener('click', function(e){
@@ -2935,22 +3511,11 @@ function bindEvents(){
     });
   });
 
-  // 갤러리 카드 클릭 / 좋아요 버튼 / 키보드
-  galleryEl.addEventListener('click', function(e){
-    var likeBtn = e.target.closest('.like-btn');
-    if (likeBtn){ toggleLike(likeBtn.dataset.like); return; }
-    var card = e.target.closest('.card');
-    if (!card) return;
-    openLightbox(state.visible, Number(card.dataset.idx));
-  });
-  galleryEl.addEventListener('keydown', function(e){
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (e.target.closest('.like-btn')) return;
-    var card = e.target.closest('.card');
-    if (!card) return;
-    e.preventDefault();
-    openLightbox(state.visible, Number(card.dataset.idx));
-  });
+  // 갤러리(번호 슬롯) 카드 클릭 · 좋아요 · 캐러셀 화살표/점 · 빈 슬롯 → 올리기 프리필 · 스와이프
+  bindCardArea(galleryEl);
+  bindCardArea($('#needsGrid'));
+  bindSwipe(galleryEl);
+  bindSwipe($('#needsGrid'));
 
   // 라이트박스 좋아요 버튼
   $('#lbLike').addEventListener('click', function(){
@@ -2970,7 +3535,7 @@ function bindEvents(){
   });
 
   // 열기 버튼들
-  $('#uploadBtn').addEventListener('click', openUpload);
+  $('#uploadBtn').addEventListener('click', function(){ openUpload(); });
   $('#adminBtn').addEventListener('click', openAdmin);
   $('#retryBtn').addEventListener('click', refreshGallery);
   // 교실 QR 코드 (헤더 버튼은 입장 코드를 노출하지 않음)
@@ -3030,7 +3595,13 @@ function bindEvents(){
     setFieldError('pin', '');
     scheduleLimitCheck();
   });
-  $('#noSelect').addEventListener('change', function(){ setFieldError('no', ''); scheduleLimitCheck(); });
+  var noInput = $('#noInput');
+  noInput.addEventListener('input', function(){
+    var v = noInput.value.replace(/\D/g, '').slice(0, 2);
+    if (v !== noInput.value) noInput.value = v;
+    setFieldError('no', '');
+    scheduleLimitCheck();
+  });
   $('#nameInput').addEventListener('input', function(){ setFieldError('name', ''); scheduleLimitCheck(); });
   var introInput = $('#introInput'), introCount = $('#introCount');
   introInput.addEventListener('input', function(){
@@ -3174,7 +3745,6 @@ async function init(){
   loadPrefs();
   loadLiked();
   parseParams();
-  buildSelectOptions();
   bindEvents();
   renderGallery(); // 로딩 전 기본 상태(탭/칩) 표시
 
