@@ -548,6 +548,25 @@ h1,h2,h3,p{margin:0}
 .dz-info .dz-change{color:var(--indigo); font-weight:800; text-decoration:underline; text-underline-offset:2px; font-size:13px; margin-top:3px}
 .dz-loading{display:flex; align-items:center; justify-content:center; gap:10px; height:92px; font-size:14px; font-weight:700; color:var(--ink-2)}
 .dz-loading::before{content:""; width:20px; height:20px; border-radius:50%; border:3px solid #D8D6F5; border-top-color:var(--indigo); animation:spin .7s linear infinite}
+/* 다중 사진(최대 3장) 미리보기 · 개별 X 빼기 */
+.dz-previews{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:10px}
+.dz-previews[hidden]{display:none!important}
+.dz-thumb{position:relative; border:1px solid var(--line-2); border-radius:14px; overflow:hidden; background:#fff; aspect-ratio:4/5; box-shadow:0 2px 8px -4px rgba(43,41,95,.25)}
+.dz-thumb img{display:block; width:100%; height:100%; object-fit:cover}
+.dz-thumb .dz-num{position:absolute; left:6px; top:6px; background:rgba(20,19,46,.74); color:#fff; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; line-height:1.3}
+.dz-thumb .dz-remove{position:absolute; right:6px; top:6px; width:30px; height:30px; border-radius:50%; border:none; background:rgba(20,19,46,.82); color:#fff; font-size:18px; font-weight:800; line-height:1; cursor:pointer; display:grid; place-items:center; padding:0; box-shadow:0 2px 6px rgba(0,0,0,.22); -webkit-tap-highlight-color:transparent}
+.dz-thumb .dz-remove:hover{background:#D6335F}
+.dz-thumb-info{position:absolute; left:0; right:0; bottom:0; padding:4px 6px 3px; font-size:10.5px; font-weight:700; color:#fff; background:linear-gradient(transparent, rgba(20,19,46,.8)); text-align:right}
+.dz-more{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:3px; padding:8px 0; pointer-events:none}
+.dz-more strong{font-size:14.5px; font-weight:800}
+.dz-more span{font-size:12.5px; color:var(--ink-2); font-weight:600}
+.dz-note{margin-top:7px; font-size:12.5px; font-weight:700; color:#8A5A00; line-height:1.45}
+/* 선생님 PIN 세션에서만 보이는 카드 삭제 버튼 */
+.card-del{position:absolute; left:7px; top:7px; z-index:4; height:30px; padding:0 10px; border-radius:999px; border:none; background:rgba(214,51,95,.94); color:#fff; font-size:12px; font-weight:800; line-height:1; display:inline-flex; align-items:center; gap:4px; cursor:pointer; box-shadow:0 4px 10px -2px rgba(120,10,40,.45); -webkit-tap-highlight-color:transparent}
+.card-del:hover{background:#B8264C}
+.gallery.grid-view .card-del{left:3px; top:3px; height:22px; padding:0 6px; font-size:10px}
+.lb-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px}
+.lb-delete{height:46px; padding:0 14px; font-size:14px; font-weight:800}
 
 .notice{
   display:flex; align-items:flex-start; gap:9px; margin-top:14px; padding:11px 13px;
@@ -1051,26 +1070,24 @@ h1,h2,h3,p{margin:0}
           </div>
 
           <div class="field" data-field="image">
-            <span class="field-label" id="imageLabel">캐릭터 사진</span>
+            <span class="field-label" id="imageLabel">캐릭터 사진 <span class="label-soft">(한 번에 최대 3장)</span></span>
             <label class="dropzone" id="dropzone" for="fileInput" aria-labelledby="imageLabel">
-              <input id="fileInput" type="file" accept="image/*" hidden>
+              <input id="fileInput" type="file" accept="image/*" multiple hidden>
               <div class="dz-empty" id="dzEmpty">
                 <div class="dz-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.8"/><path d="M5.5 17l4.3-4 3.4 3 2.5-2.1 3 3"/></svg>
                 </div>
                 <strong>사진을 올려 주세요</strong>
-                <span>탭해서 사진첩에서 고르면 돼요</span>
+                <span>한 번에 최대 3장까지 고를 수 있어요</span>
               </div>
               <div class="dz-loading" id="dzLoading" hidden>사진을 준비하고 있어요…</div>
-              <div class="dz-preview" id="dzPreview" hidden>
-                <img id="imgPreview" alt="고른 캐릭터 사진 미리 보기">
-                <div class="dz-info">
-                  <strong>사진 준비 완료!</strong>
-                  <span id="imgMeta"></span>
-                  <span class="dz-change">다른 사진 고르기</span>
-                </div>
+              <div class="dz-more" id="dzMore" hidden>
+                <strong id="dzMoreTitle">사진 더 고르기</strong>
+                <span id="dzMoreMeta"></span>
               </div>
             </label>
+            <div class="dz-previews" id="dzPreviews" hidden aria-live="polite" aria-label="고른 사진 미리 보기"></div>
+            <p class="dz-note" id="dzNote" role="status" hidden></p>
             <p class="field-error" id="imageError">캐릭터 사진을 올려 주세요.</p>
           </div>
 
@@ -1123,11 +1140,14 @@ h1,h2,h3,p{margin:0}
         </div>
         <h3 id="lbName"></h3>
         <p id="lbTitle"></p>
-        <button type="button" class="like-btn lb-like" id="lbLike" aria-pressed="false" aria-label="좋아요">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C8.6 17.9 3 13.6 3 8.9 3 6.2 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.2 21 8.9c0 4.7-5.6 9-8.2 11.1-.2.2-.5.3-.8.3z"/></svg>
-          <span class="like-label">좋아요</span>
-          <span class="like-count" id="lbLikeCount">0</span>
-        </button>
+        <div class="lb-actions">
+          <button type="button" class="like-btn lb-like" id="lbLike" aria-pressed="false" aria-label="좋아요">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C8.6 17.9 3 13.6 3 8.9 3 6.2 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.2 21 8.9c0 4.7-5.6 9-8.2 11.1-.2.2-.5.3-.8.3z"/></svg>
+            <span class="like-label">좋아요</span>
+            <span class="like-count" id="lbLikeCount">0</span>
+          </button>
+          <button type="button" class="btn btn-delete lb-delete" id="lbDelete" hidden aria-label="이 사진 삭제 (선생님)">🗑 삭제</button>
+        </div>
         <span class="lb-time" id="lbTime"></span>
         <span class="lb-counter" id="lbCounter"></span>
       </figcaption>
@@ -1485,6 +1505,22 @@ function sortSlotPhotos(a, b){
   if (t) return t;
   return String(a && a.id || '').localeCompare(String(b && b.id || ''));
 }
+function latestPhotoAt(photos){
+  var m = '';
+  (photos || []).forEach(function(p){ var c = String(p && p.created_at || ''); if (c > m) m = c; });
+  return m;
+}
+/* 베스트 정렬: 좋아요 합계 내림차순 → 출석번호 오름차순 → 최신 사진 순 */
+function cmpSlotBest(a, b){
+  var d = (b.slotLikes || 0) - (a.slotLikes || 0);
+  if (d) return d;
+  var na = (a.slotNo != null && isFinite(Number(a.slotNo))) ? Number(a.slotNo) : 9999;
+  var nb = (b.slotNo != null && isFinite(Number(b.slotNo))) ? Number(b.slotNo) : 9999;
+  if (na !== nb) return na - nb;
+  var t = latestPhotoAt(b.photos).localeCompare(latestPhotoAt(a.photos));
+  if (t) return t;
+  return String((a.photos[0] && a.photos[0].id) || '').localeCompare(String((b.photos[0] && b.photos[0].id) || ''));
+}
 function slotNoLabel(slotNo){
   return (slotNo != null && slotNo !== '') ? (parseInt(slotNo, 10) + '번') : '번호 미확인';
 }
@@ -1587,10 +1623,11 @@ function renderSlotCardHTML(cs, sid, opts){
       }).join('') + '</span>';
   }
   var rankHtml = opts.rank ? '<span class="rank-badge r' + opts.rank + '" title="좋아요 ' + opts.rank + '위">' + opts.rank + '위</span>' : '';
+  var delHtml = state.adminUnlocked ? '<button type="button" class="card-del" data-del-sid="' + sid + '" aria-label="' + esc(sNo) + ' 사진 삭제 (선생님)">🗑 삭제</button>' : '';
   return '<article class="card slot-card' + (isNeed ? ' slot-need' : '') + '" role="button" tabindex="0" data-sid="' + sid + '" data-cls="' + esc(masked ? 'masked' : ck) + '" data-photo-total="' + total + '" data-photo-idx="0" aria-label="' + esc(label) + '">' +
     '<div class="card-img">' +
       '<div class="slot-track">' + tracks + '</div>' +
-      controls + rankHtml + slotLikeButtonHTML(cs) +
+      delHtml + controls + rankHtml + slotLikeButtonHTML(cs) +
     '</div>' +
     '<div class="card-body">' +
       '<div class="card-badge-row"><span class="slot-badge' + (isNeed ? ' need' : '') + '"' + (isNeed ? '' : ' data-cls="' + esc(ck) + '"') + '>' + esc(sNo) + '</span>' + clsBadge + needTag + demoTag + '</div>' +
@@ -1616,12 +1653,12 @@ function renderEmptySlotHTML(classKey, slotNo, over){
 function computeSlotRanks(cards){
   var vals = [];
   cards.forEach(function(cs){
-    if (cs.type === 'slot' && cs.slotLikes > 0 && vals.indexOf(cs.slotLikes) === -1) vals.push(cs.slotLikes);
+    if (cs.slotLikes > 0 && vals.indexOf(cs.slotLikes) === -1) vals.push(cs.slotLikes);
   });
   vals.sort(function(a, b){ return b - a; });
   var map = {};
   cards.forEach(function(cs, i){
-    if (cs.type !== 'slot' || cs.slotLikes <= 0) return;
+    if (cs.slotLikes <= 0) return;
     var r = vals.indexOf(cs.slotLikes) + 1;
     if (r <= 3) map[i] = r;
   });
@@ -2072,30 +2109,82 @@ function renderGallery(){
     return idx;
   }
 
+  var bestMode = state.sort === 'likes';
   if (state.classKey !== 'all'){
     var cd = buildClassSlots(state.classKey, state.items);
     summaryModel = cd;
-    if (!q){
+    if (bestMode){
+      // 베스트: 좋아요 합계 많은 순(동점이면 번호 오름차순 → 최신) · 빈 슬롯은 숨기고 확인 필요 카드도 함께 정렬
+      var bestCards = [];
       cd.slots.forEach(function(s){
-        if (s.over) layout.push({ kind: 'over', slotNo: s.slotNo });
-        else if (s.photos.length){
-          var sid = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
-          layout.push({ kind: 'card', sid: sid });
-        } else layout.push({ kind: 'empty', slotNo: s.slotNo });
+        if (s.over || !s.photos.length) return;
+        if (q && !slotTextMatches(s, q, masked)) return;
+        bestCards.push({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
+      });
+      cd.needs.forEach(function(n){
+        if (q && !slotTextMatches(n, q, masked)) return;
+        bestCards.push({ type: 'need', classKey: state.classKey, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos });
+      });
+      bestCards.forEach(function(cs){ cs.slotLikes = slotLikes(cs.photos); });
+      bestCards.sort(cmpSlotBest);
+      bestCards.forEach(function(cs){
+        var sidBest = pushCard(cs);
+        layout.push({ kind: 'card', sid: sidBest });
       });
     } else {
-      cd.slots.forEach(function(s){
-        if (s.photos.length && slotTextMatches(s, q, masked)){
-          var sid2 = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
-          layout.push({ kind: 'card', sid: sid2 });
-        }
+      if (!q){
+        cd.slots.forEach(function(s){
+          if (s.over) layout.push({ kind: 'over', slotNo: s.slotNo });
+          else if (s.photos.length){
+            var sid = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
+            layout.push({ kind: 'card', sid: sid });
+          } else layout.push({ kind: 'empty', slotNo: s.slotNo });
+        });
+      } else {
+        cd.slots.forEach(function(s){
+          if (s.photos.length && slotTextMatches(s, q, masked)){
+            var sid2 = pushCard({ type: 'slot', classKey: state.classKey, slotNo: s.slotNo, photos: s.photos });
+            layout.push({ kind: 'card', sid: sid2 });
+          }
+        });
+      }
+      cd.needs.forEach(function(n){
+        if (!slotTextMatches(n, q, masked)) return;
+        var ncs = { type: 'need', classKey: state.classKey, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos };
+        var nsid = pushCard(ncs);
+        needsCards.push({ sid: nsid, cs: ncs });
       });
     }
-    cd.needs.forEach(function(n){
-      if (!slotTextMatches(n, q, masked)) return;
-      var ncs = { type: 'need', classKey: state.classKey, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos };
-      var nsid = pushCard(ncs);
-      needsCards.push({ sid: nsid, cs: ncs });
+  } else if (bestMode){
+    // 전체 + 베스트: 반별로 좋아요 많은 순(확인 필요 포함) → 반 1위가 가장 센 반부터
+    var bestSections = [];
+    CONFIG.CLASSES.forEach(function(c){
+      var cdb = buildClassSlots(c.key, state.items);
+      var listB = [];
+      cdb.slots.forEach(function(s){
+        if (s.over || !s.photos.length) return;
+        if (q && !slotTextMatches(s, q, masked)) return;
+        listB.push({ type: 'slot', classKey: c.key, slotNo: s.slotNo, photos: s.photos });
+      });
+      cdb.needs.forEach(function(n){
+        if (q && !slotTextMatches(n, q, masked)) return;
+        listB.push({ type: 'need', classKey: c.key, slotNo: n.slotNo, rawNo: n.rawNo, kind: n.kind, photos: n.photos });
+      });
+      if (!listB.length) return;
+      listB.forEach(function(cs){ cs.slotLikes = slotLikes(cs.photos); });
+      listB.sort(cmpSlotBest);
+      var missB = cdb.slots.filter(function(s){ return !s.over && !s.photos.length; }).length;
+      bestSections.push({ key: c.key, label: c.label, filled: cdb.filled, miss: missB, cards: listB });
+    });
+    bestSections.sort(function(a, b){
+      return (((b.cards[0] && b.cards[0].slotLikes) || 0) - ((a.cards[0] && a.cards[0].slotLikes) || 0)) || (classOrder(a.key) - classOrder(b.key));
+    });
+    bestSections.forEach(function(sec){
+      layout.push({ kind: 'head', classKey: sec.key, label: sec.label, filled: sec.filled, miss: sec.miss, q: q });
+      sec.cards.forEach(function(cs){
+        var sidB = pushCard(cs);
+        layout.push({ kind: 'card', sid: sidB, showClass: true });
+      });
     });
   } else {
     CONFIG.CLASSES.forEach(function(c){
@@ -2449,6 +2538,11 @@ function updateLightbox(){
     if (cnt) cnt.textContent = combined;
     lbLike.setAttribute('aria-label', slotNoLabel(slide.slotNo) + ' ' + nm + ' 작품에 좋아요 ' + (liked ? '취소' : '누르기') + ' (' + combined + '개)');
   }
+  var lbDel = $('#lbDelete');
+  if (lbDel){
+    lbDel.hidden = !state.adminUnlocked;   // 선생님 PIN 세션(🔓)에서만 삭제 버튼 표시
+    if (state.adminUnlocked) lbDel.dataset.id = it.id;
+  }
   $('#lbTime').textContent = formatTime(it.created_at) + ' 올림';
   $('#lbDemo').hidden = !it.is_demo;
   var multi = total > 1;
@@ -2465,6 +2559,56 @@ function stepLightbox(dir){
   if (n < 2) return;
   state.lbIndex = (state.lbIndex + dir + n) % n;
   updateLightbox();
+}
+
+/* =========================================================
+   선생님 세션(🔓) 전용 삭제 — 확인 대화상자 → moderate(deleted) → 드라이브 휴지통
+   잠금 상태(학생 화면)에서는 버튼이 그려지지 않고, 여기서도 한 번 더 막아요.
+   ========================================================= */
+async function confirmDeleteGalleryItem(id, label){
+  if (!state.adminUnlocked || !id) return;
+  var ok = await uiConfirm({
+    title: '정말 삭제할까요?',
+    message: (label ? '“' + label + '”을 ' : '이 사진을 ') + '갤러리에서 지우고 드라이브 사진도 휴지통으로 보내요. 삭제하면 목록에서 바로 사라져요.',
+    okText: '삭제', danger: true
+  });
+  if (!ok) return;
+  try {
+    await apiModerate(state.teacherPin, id, 'deleted');
+    if (!$('#lightboxOverlay').hidden) closeOverlay($('#lightboxOverlay'));
+    await reloadAdminData();
+    toast('삭제했어요 · 갤러리에서 사라졌어요');
+  } catch(err){
+    if (err.code === 'BAD_PIN'){
+      lockSession();
+      toast('다시 로그인해 주세요');
+    } else {
+      toast(err.message || '삭제하지 못했어요. 다시 해 보세요.');
+    }
+  }
+}
+function onCardDelete(cardEl){
+  if (!state.adminUnlocked || !cardEl) return;
+  var cs = cardSlotByEl(cardEl); if (!cs || !cs.photos.length) return;
+  var idx = Number(cardEl.dataset.photoIdx) || 0;
+  var it = cs.photos[idx]; if (!it) return;
+  var label = slotNoLabel(cs.slotNo) + ' 사진' + (cs.photos.length > 1 ? ' (' + (idx + 1) + '/' + cs.photos.length + ')' : '');
+  confirmDeleteGalleryItem(it.id, label);
+}
+function onLightboxDelete(){
+  if (!state.adminUnlocked) return;
+  var it = null, label = '';
+  if (state.lbAdmin){
+    it = (state.lbList || [])[state.lbIndex];
+    if (it) label = dispBadge(it, true) + ' ' + dispName(it, true) + ' 사진';
+  } else {
+    var slide = (state.lbSlides || [])[state.lbIndex];
+    if (!slide) return;
+    it = findItemById(slide.itemId);
+    if (it) label = slotNoLabel(slide.slotNo) + ' 사진' + (slide.photoTotal > 1 ? ' (' + (slide.photoIdx + 1) + '/' + slide.photoTotal + ')' : '');
+  }
+  if (!it) return;
+  confirmDeleteGalleryItem(it.id, label);
 }
 
 /* =========================================================
@@ -2503,6 +2647,8 @@ function stepCard(cardEl, dir){
 function bindCardArea(el){
   if (!el) return;
   el.addEventListener('click', function(e){
+    var delBtn = e.target.closest('.card-del');
+    if (delBtn){ e.preventDefault(); e.stopPropagation(); onCardDelete(delBtn.closest('.slot-card')); return; }
     var likeBtn = e.target.closest('.like-btn');
     if (likeBtn){ toggleLike(likeBtn.dataset.like); return; }
     var arrow = e.target.closest('.slot-arrow');
@@ -2526,7 +2672,7 @@ function bindCardArea(el){
   });
   el.addEventListener('keydown', function(e){
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (e.target.closest('.like-btn') || e.target.closest('.slot-arrow') || e.target.closest('.slot-dot')) return;
+    if (e.target.closest('.like-btn') || e.target.closest('.slot-arrow') || e.target.closest('.slot-dot') || e.target.closest('.card-del')) return;
     var card = e.target.closest('.card');
     if (!card) return;
     e.preventDefault();
@@ -2557,7 +2703,7 @@ function bindSwipe(el){
 /* =========================================================
    작품 올리기
    ========================================================= */
-var uploadState = { classKey: null, image: null, busy: false, uploaded: false, count: null, countFor: '', lastCount: null, lastLimit: null };
+var uploadState = { classKey: null, images: [], busy: false, uploaded: false, count: null, countFor: '', lastCount: null, lastLimit: null };
 var SUBMIT_LABEL = '저장하고 올리기';
 var limitTimer = null, limitSeq = 0;
 
@@ -2628,35 +2774,34 @@ async function checkLimit(ck, no, name){
     uploadState.count = n;
     uploadState.countFor = limitKey(ck, no, name);
     updateLimitNote(n);
+    if (uploadState.images.length) renderDropzonePreviews();
   } catch(e){
     if (seq !== limitSeq) return;
     uploadState.count = null; uploadState.countFor = '';
     updateLimitNote('error');
   }
 }
-function setUploadBusy(busy){
+function setUploadBusy(busy, label){
   uploadState.busy = busy;
   var btn = $('#submitUpload');
   btn.disabled = busy;
   btn.classList.toggle('loading', busy);
-  btn.querySelector('span').textContent = busy ? '올리는 중…' : SUBMIT_LABEL;
+  btn.querySelector('span').textContent = busy ? (label || '올리는 중…') : SUBMIT_LABEL;
 }
 
 function resetUploadForm(presetClass, keepStudent, presetNo){
   var form = $('#uploadForm');
   var keep = keepStudent ? { pin: $('#pinInput').value, no: $('#noInput').value, name: $('#nameInput').value } : null;
   form.reset();
-  uploadState.image = null;
+  uploadState.images = [];
   uploadState.uploaded = false;
   uploadState.count = null;
   uploadState.countFor = '';
   clearUploadErrors();
-  $('#dzEmpty').hidden = false;
-  $('#dzPreview').hidden = true;
+  dzNote('');
   $('#dzLoading').hidden = true;
-  $('#imgPreview').removeAttribute('src');
-  $('#imgMeta').textContent = '';
   $('#fileInput').value = '';
+  renderDropzonePreviews();
   $('#introCount').textContent = '0/' + CONFIG.MAX_INTRO;
   $('#introCount').classList.remove('near');
   $('#noInput').value = keep ? keep.no : (presetNo != null && presetNo !== '' ? String(presetNo) : '');
@@ -2684,9 +2829,11 @@ function openUpload(opts){
   if (no) setTimeout(function(){ try { $('#nameInput').focus({ preventScroll: true }); } catch(e){} }, 90);
 }
 
-function showUploadSuccess(count, limit){
+function showUploadSuccess(count, limit, uploadedCount){
   uploadState.uploaded = true;
   uploadState.lastCount = count; uploadState.lastLimit = limit;
+  var nUp = uploadedCount || 1;
+  $('#successTitle').textContent = nUp > 1 ? (nUp + '장 올렸어요!') : '올렸어요!';
   $('#uploadFormWrap').hidden = true;
   $('#uploadSuccess').hidden = false;
   var remaining = Math.max(0, limit - count);
@@ -2751,40 +2898,93 @@ async function compressImage(file){
   return { dataUrl: dataUrl, width: w, height: h, bytes: bytes };
 }
 
-async function handleFile(file){
-  if (!file) return;
-  setFieldError('image', '');
-  var name = (file.name || '').toLowerCase();
-  var isImage = (file.type && file.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/.test(name);
-  if (!isImage){ setFieldError('image', '사진 파일만 올릴 수 있어요.'); resetImageZone(); return; }
-  if (file.size > CONFIG.IMG_MAX_MB * 1024 * 1024){
-    setFieldError('image', '사진이 너무 커요. ' + CONFIG.IMG_MAX_MB + 'MB 이하 사진을 골라 주세요.');
-    resetImageZone(); return;
+function dzNote(msg){
+  var el = $('#dzNote'); if (!el) return;
+  if (msg){ el.textContent = msg; el.hidden = false; }
+  else { el.textContent = ''; el.hidden = true; }
+}
+/* 지금 이 학생이 한 번에 더 고를 수 있는 장수 — 한 사람 3장 한도(이미 올린 장수 차감) */
+function uploadCapNow(){
+  var cap = CONFIG.MAX_PER_STUDENT;
+  var ck = uploadState.classKey, no = parseNoInput(), name = $('#nameInput').value.trim();
+  if (uploadState.count != null && uploadState.countFor === limitKey(ck, no, name)){
+    cap = Math.max(0, cap - uploadState.count);
   }
-  $('#dzEmpty').hidden = true;
-  $('#dzPreview').hidden = true;
-  $('#dzLoading').hidden = false;
-  try {
-    var out = await compressImage(file);
-    uploadState.image = out;
-    $('#imgPreview').src = out.dataUrl;
-    $('#imgMeta').textContent = out.width + ' × ' + out.height + ' · ' + formatKB(out.bytes);
-    $('#dzLoading').hidden = true;
-    $('#dzEmpty').hidden = true;
-    $('#dzPreview').hidden = false;
-  } catch(err){
-    uploadState.image = null;
-    $('#fileInput').value = '';
-    resetImageZone();
-    setFieldError('image', '이 사진은 열 수 없어요. 다른 사진으로 다시 골라 주세요.');
+  return Math.min(CONFIG.MAX_PER_STUDENT, cap);
+}
+function renderDropzonePreviews(){
+  var list = uploadState.images || [];
+  var box = $('#dzPreviews'), more = $('#dzMore'), empty = $('#dzEmpty');
+  if (box){
+    box.innerHTML = list.map(function(im, i){
+      return '<div class="dz-thumb" data-thumb="' + i + '">' +
+        '<img src="' + im.dataUrl + '" alt="' + (i + 1) + '번째 고른 사진 미리 보기">' +
+        '<span class="dz-num">' + (i + 1) + '</span>' +
+        '<button type="button" class="dz-remove" data-remove="' + i + '" aria-label="' + (i + 1) + '번째 사진 빼기">×</button>' +
+        '<span class="dz-thumb-info">' + im.width + '×' + im.height + ' · ' + formatKB(im.bytes) + '</span>' +
+      '</div>';
+    }).join('');
+    box.hidden = list.length === 0;
+  }
+  if (empty) empty.hidden = list.length > 0;
+  if (more){
+    more.hidden = list.length === 0;
+    if (list.length){
+      var capLeft = Math.max(0, uploadCapNow() - list.length);
+      var meta = $('#dzMoreMeta'), title = $('#dzMoreTitle');
+      if (title) title.textContent = capLeft > 0 ? ('사진 더 고르기 (' + list.length + '장 선택됨)') : (list.length + '장 선택 완료');
+      if (meta) meta.textContent = capLeft > 0 ? ('한 번에 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 · ' + capLeft + '장 더 고를 수 있어요') : '이제 저장하고 올리기를 누르면 돼요';
+    }
   }
 }
-function resetImageZone(){
-  uploadState.image = null;
-  $('#fileInput').value = '';
+function removeUploadImage(idx){
+  if (idx < 0 || idx >= uploadState.images.length) return;
+  uploadState.images.splice(idx, 1);
+  setFieldError('image', '');
+  dzNote('');
+  renderDropzonePreviews();
+}
+async function handleFiles(fileList){
+  var files = Array.prototype.slice.call(fileList || []);
+  if (!files.length) return;
+  setFieldError('image', '');
+  dzNote('');
+  var capLeft = Math.max(0, uploadCapNow() - uploadState.images.length);
+  if (capLeft <= 0){
+    $('#fileInput').value = '';
+    if (uploadState.count != null && uploadState.count >= CONFIG.MAX_PER_STUDENT){
+      updateLimitNote(uploadState.count);
+      setFieldError('image', limitMessage());
+    } else {
+      setFieldError('image', '사진은 한 번에 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 고를 수 있어요.');
+    }
+    return;
+  }
+  var picked = files.slice(0, capLeft);
+  if (files.length > capLeft){
+    dzNote(files.length + '장 중 앞의 ' + capLeft + '장만 골랐어요. 한 번에 최대 ' + CONFIG.MAX_PER_STUDENT + '장까지 고를 수 있어요.');
+  }
+  $('#dzEmpty').hidden = true;
+  $('#dzMore').hidden = true;
+  $('#dzLoading').hidden = false;
+  var badCount = 0;
+  for (var i = 0; i < picked.length; i++){
+    var f = picked[i];
+    var name = (f.name || '').toLowerCase();
+    var isImage = (f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/.test(name);
+    if (!isImage){ badCount++; continue; }
+    if (f.size > CONFIG.IMG_MAX_MB * 1024 * 1024){ badCount++; continue; }
+    try {
+      var out = await compressImage(f);
+      uploadState.images.push({ dataUrl: out.dataUrl, width: out.width, height: out.height, bytes: out.bytes, name: f.name || '' });
+    } catch(err){ badCount++; }
+  }
   $('#dzLoading').hidden = true;
-  $('#dzPreview').hidden = true;
-  $('#dzEmpty').hidden = false;
+  $('#fileInput').value = '';
+  renderDropzonePreviews();
+  if (badCount){
+    setFieldError('image', badCount + '장은 올릴 수 없어 빠졌어요. 사진 파일(' + CONFIG.IMG_MAX_MB + 'MB 이하)로 다시 골라 주세요.');
+  }
 }
 
 function focusField(fieldName){
@@ -2814,7 +3014,7 @@ async function submitUpload(e){
   if (!name) errors.push(['name', '이름을 적어 주세요.']);
   else if (name.length > 10) errors.push(['name', '이름은 10글자까지 적을 수 있어요.']);
   if (intro.length > CONFIG.MAX_INTRO) errors.push(['intro', '한 줄 소개는 ' + CONFIG.MAX_INTRO + '글자까지 쓸 수 있어요.']);
-  if (!uploadState.image) errors.push(['image', '캐릭터 사진을 올려 주세요.']);
+  if (!uploadState.images.length) errors.push(['image', '캐릭터 사진을 올려 주세요.']);
 
   // 체험판에서는 입장 코드를 여기서 바로 확인해요(배포 후에는 서버가 확인).
   if (IS_DEMO && ck && pin && pin.length >= 4){
@@ -2836,32 +3036,61 @@ async function submitUpload(e){
     return;
   }
 
-  setUploadBusy(true);
-  var payload = {
-    class_pin: pin, class_key: ck, student_no: no,
-    student_name: name, title: intro, image_base64: uploadState.image.dataUrl
-  };
-  try {
-    var out = await apiUpload(payload);
-    var limit = (out && out.limit) || CONFIG.MAX_PER_STUDENT;
-    var count = (out && out.count != null) ? out.count : ((uploadState.count || 0) + 1);
-    uploadState.count = count; uploadState.countFor = limitKey(ck, no, name);
-    setUploadBusy(false);
-    showUploadSuccess(count, limit);
-  } catch(err){
-    setUploadBusy(false);
-    if (err.code === 'BAD_PIN'){
-      setFieldError('pin', err.message || '입장 코드가 맞지 않아요. 선생님께 다시 물어보세요.');
-      focusField('pin');
-    } else if (err.code === 'BAD_IMAGE' || err.code === 'TOO_LARGE'){
-      setFieldError('image', err.message || '사진을 다시 골라 주세요.');
-      focusField('image');
-    } else if (err.code === 'LIMIT_EXCEEDED'){
-      showUploadErrorBox(err.message || limitMessage());
-      scheduleLimitCheck();
-    } else {
-      showUploadErrorBox(err.message || '잘 올라가지 않았어요. 잠시 뒤에 다시 해 보세요.');
-    }
+  // 남은 칸(한 사람 3장 한도)에 맞춰 앞에서부터 올려요. 넘치는 사진은 알려 주고 제외.
+  var allowed = CONFIG.MAX_PER_STUDENT;
+  if (uploadState.count != null && uploadState.countFor === limitKey(ck, no, name)){
+    allowed = Math.max(0, CONFIG.MAX_PER_STUDENT - uploadState.count);
+  }
+  if (allowed <= 0){
+    updateLimitNote(uploadState.count);
+    showUploadErrorBox(limitMessage());
+    return;
+  }
+  var totalSel = uploadState.images.length;
+  var toSend = uploadState.images.slice(0, Math.min(totalSel, allowed));
+  var trimmed = totalSel - toSend.length;
+  var sent = 0, failedErr = null, failedAt = -1, lastCount = uploadState.count || 0, lastLimit = CONFIG.MAX_PER_STUDENT;
+  setUploadBusy(true, '1/' + toSend.length + ' 올리는 중…');
+  for (var ui = 0; ui < toSend.length; ui++){
+    setUploadBusy(true, (ui + 1) + '/' + toSend.length + ' 올리는 중…');
+    try {
+      var out = await apiUpload({
+        class_pin: pin, class_key: ck, student_no: no,
+        student_name: name, title: intro, image_base64: toSend[ui].dataUrl
+      });
+      sent++;
+      lastLimit = (out && out.limit) || CONFIG.MAX_PER_STUDENT;
+      lastCount = (out && out.count != null) ? out.count : (lastCount + 1);
+      uploadState.count = lastCount; uploadState.countFor = limitKey(ck, no, name);
+      uploadState.images.shift();         // 올라간 사진은 목록에서 빼요 (실패한 사진·남은 사진만 유지)
+      renderDropzonePreviews();
+    } catch(err){ failedErr = err; failedAt = ui; break; }
+  }
+  setUploadBusy(false);
+  if (!failedErr){
+    if (trimmed) uploadState.images = [];   // 한도를 넘은 선택분은 안내 후 제외
+    dzNote('');
+    renderDropzonePreviews();
+    showUploadSuccess(lastCount, lastLimit, sent);
+    return;
+  }
+  renderDropzonePreviews();
+  if (sent > 0){
+    showUploadErrorBox(sent + '장은 올렸어요. ' + (failedAt + 1) + '장째에서 멈췄어요: ' + (failedErr.message || '잠시 뒤에 다시 해 보세요.'));
+    if (failedErr.code === 'LIMIT_EXCEEDED') scheduleLimitCheck();
+    return;
+  }
+  if (failedErr.code === 'BAD_PIN'){
+    setFieldError('pin', failedErr.message || '입장 코드가 맞지 않아요. 선생님께 다시 물어보세요.');
+    focusField('pin');
+  } else if (failedErr.code === 'BAD_IMAGE' || failedErr.code === 'TOO_LARGE'){
+    setFieldError('image', failedErr.message || '사진을 다시 골라 주세요.');
+    focusField('image');
+  } else if (failedErr.code === 'LIMIT_EXCEEDED'){
+    showUploadErrorBox(failedErr.message || limitMessage());
+    scheduleLimitCheck();
+  } else {
+    showUploadErrorBox(failedErr.message || '잘 올라가지 않았어요. 잠시 뒤에 다시 해 보세요.');
   }
 }
 
@@ -3517,10 +3746,11 @@ function bindEvents(){
   bindSwipe(galleryEl);
   bindSwipe($('#needsGrid'));
 
-  // 라이트박스 좋아요 버튼
+  // 라이트박스 좋아요 버튼 · (선생님 세션) 삭제 버튼
   $('#lbLike').addEventListener('click', function(){
     toggleLike($('#lbLike').dataset.like);
   });
+  $('#lbDelete').addEventListener('click', onLightboxDelete);
 
   // 빈 화면 버튼
   $('#emptyBtn').addEventListener('click', function(){
@@ -3612,15 +3842,20 @@ function bindEvents(){
 
   var fileInput = $('#fileInput'), dz = $('#dropzone');
   fileInput.addEventListener('change', function(){
-    var f = fileInput.files && fileInput.files[0];
-    if (f) handleFile(f);
+    if (fileInput.files && fileInput.files.length) handleFiles(fileInput.files);
   });
   dz.addEventListener('dragover', function(e){ e.preventDefault(); dz.classList.add('dragover'); });
   dz.addEventListener('dragleave', function(){ dz.classList.remove('dragover'); });
   dz.addEventListener('drop', function(e){
     e.preventDefault(); dz.classList.remove('dragover');
-    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (f) handleFile(f);
+    var fl = e.dataTransfer && e.dataTransfer.files;
+    if (fl && fl.length) handleFiles(fl);
+  });
+  $('#dzPreviews').addEventListener('click', function(e){
+    var rm = e.target.closest('[data-remove]');
+    if (!rm) return;
+    e.preventDefault(); e.stopPropagation();
+    removeUploadImage(Number(rm.dataset.remove));
   });
 
   $('#uploadForm').addEventListener('submit', submitUpload);
